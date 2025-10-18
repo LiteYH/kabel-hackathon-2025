@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     environment: Literal["development", "staging", "production"] = Field(
         default="development", description="Current deployment environment"
     )
+    GOOGLE_API_KEY: str = Field(..., description="API key for Google Generative AI")
+    UPLOAD_DIR: str = Field(default="temp_uploads", description="Directory for temporary file uploads")
 
     class Config:
         env_file = ".env"

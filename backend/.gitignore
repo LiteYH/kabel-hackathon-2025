@@ -9,3 +9,10 @@ __pycache__/
 .coverage
 htmlcov/
 .cache/
+
+# Temporary uploads
+temp_uploads/
+*.mp4
+*.webm
+*.mov
+*.avi
