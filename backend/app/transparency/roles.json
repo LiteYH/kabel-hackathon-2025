@@ -1,0 +1,14 @@
+[
+  {
+    "id": "r1",
+    "title": "Data Scientist",
+    "description": "Build ML models and analyze data using Python and SQL.",
+    "required_skills": {"python": 4, "sql": 3, "statistics": 3}
+  },
+  {
+    "id": "r2",
+    "title": "ML Engineer",
+    "description": "Develop scalable ML pipelines with Docker and AWS.",
+    "required_skills": {"python": 4, "docker": 3, "aws": 3, "ml": 4}
+  }
+]
