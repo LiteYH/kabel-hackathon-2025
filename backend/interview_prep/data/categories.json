@@ -1,0 +1,74 @@
+[
+  {
+    "field": "full_stack",
+    "display_name": "Full-Stack Development",
+    "description": "End-to-end web development including frontend, backend, and deployment",
+    "subcategories": [
+      "API Design",
+      "Frameworks",
+      "Database Integration",
+      "Deployment"
+    ],
+    "question_count": 1
+  },
+  {
+    "field": "backend",
+    "display_name": "Backend Engineering",
+    "description": "Server-side development, APIs, databases, and system architecture",
+    "subcategories": [
+      "API Development",
+      "Database Design",
+      "Microservices",
+      "Performance"
+    ],
+    "question_count": 0
+  },
+  {
+    "field": "frontend",
+    "display_name": "Frontend Development",
+    "description": "User interface development, frameworks, and user experience",
+    "subcategories": [
+      "React/Vue/Angular",
+      "Performance Optimization",
+      "Accessibility",
+      "State Management"
+    ],
+    "question_count": 1
+  },
+  {
+    "field": "data_ml",
+    "display_name": "Data Science & ML",
+    "description": "Machine learning, data analysis, and statistical modeling",
+    "subcategories": [
+      "Model Selection",
+      "Data Pipeline",
+      "Feature Engineering",
+      "MLOps"
+    ],
+    "question_count": 1
+  },
+  {
+    "field": "it_management",
+    "display_name": "IT Management & Leadership",
+    "description": "Technical leadership, project management, and team coordination",
+    "subcategories": [
+      "Team Leadership",
+      "Project Management",
+      "Stakeholder Communication",
+      "Process Optimization"
+    ],
+    "question_count": 1
+  },
+  {
+    "field": "system_design",
+    "display_name": "System Design",
+    "description": "Large-scale system architecture and scalability design",
+    "subcategories": [
+      "Scalable Systems",
+      "Distributed Systems",
+      "Database Architecture",
+      "Performance"
+    ],
+    "question_count": 1
+  }
+]

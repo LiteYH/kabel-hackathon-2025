@@ -4,7 +4,10 @@ import { useState, useEffect } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { Heart, Play, Pause, RotateCcw } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Heart, Play, Pause, RotateCcw, Loader2 } from "lucide-react"
+import { coachingAPI, BreathingPattern, BreathingTechnique } from "@/lib/coaching-api"
 
 interface BreathingExerciseProps {
   onComplete: () => void
@@ -22,40 +25,102 @@ const phaseConfig = {
 export function BreathingExercise({ onComplete }: BreathingExerciseProps) {
   const [isActive, setIsActive] = useState(false)
   const [phase, setPhase] = useState<Phase>("inhale")
-  const [timeLeft, setTimeLeft] = useState(phaseConfig.inhale.duration)
+  const [timeLeft, setTimeLeft] = useState(4)
   const [cyclesCompleted, setCyclesCompleted] = useState(0)
-  const totalCycles = 5
+  const [currentPattern, setCurrentPattern] = useState<BreathingPattern | null>(null)
+  const [availableTechniques, setAvailableTechniques] = useState<BreathingTechnique[]>([])
+  const [selectedTechnique, setSelectedTechnique] = useState<string>("4_7_8")
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  // Load available techniques on component mount
+  useEffect(() => {
+    loadTechniques()
+  }, [])
+
+  // Load pattern when technique changes
+  useEffect(() => {
+    if (selectedTechnique) {
+      loadPattern(selectedTechnique)
+    }
+  }, [selectedTechnique])
+
+  const loadTechniques = async () => {
+    try {
+      const response = await coachingAPI.getBreathingTechniques()
+      setAvailableTechniques(response.techniques)
+      setLoading(false)
+    } catch (err) {
+      setError('Failed to load breathing techniques')
+      setLoading(false)
+    }
+  }
+
+  const loadPattern = async (technique: string) => {
+    try {
+      const pattern = await coachingAPI.getBreathingPattern(technique)
+      setCurrentPattern(pattern)
+      
+      // Reset exercise state when pattern changes
+      setIsActive(false)
+      setCyclesCompleted(0)
+      setPhase("inhale")
+      if (pattern.steps.length > 0) {
+        setTimeLeft(pattern.steps[0].duration)
+      }
+    } catch (err) {
+      setError('Failed to load breathing pattern')
+    }
+  }
+
+  const totalCycles = currentPattern?.cycles || 5
+  const patternSteps = currentPattern?.steps || []
 
   useEffect(() => {
-    if (!isActive) return
+    if (!isActive || !currentPattern) return
 
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           // Move to next phase
-          const phases: Phase[] = ["inhale", "hold", "exhale", "rest"]
-          const currentIndex = phases.indexOf(phase)
-          const nextPhase = phases[(currentIndex + 1) % phases.length]
+          const currentStepIndex = patternSteps.findIndex(step => step.phase === phase)
+          const nextStepIndex = (currentStepIndex + 1) % patternSteps.length
+          const nextStep = patternSteps[nextStepIndex]
 
-          if (nextPhase === "inhale") {
+          if (nextStep.phase === "inhale") {
             setCyclesCompleted((prev) => prev + 1)
           }
 
-          setPhase(nextPhase)
-          return phaseConfig[nextPhase].duration
+          setPhase(nextStep.phase as Phase)
+          return nextStep.duration
         }
         return prev - 1
       })
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [isActive, phase])
+  }, [isActive, phase, currentPattern, patternSteps])
 
   useEffect(() => {
     if (cyclesCompleted >= totalCycles) {
       setIsActive(false)
+      handleExerciseComplete()
     }
-  }, [cyclesCompleted])
+  }, [cyclesCompleted, totalCycles])
+
+  const handleExerciseComplete = async () => {
+    if (currentPattern) {
+      try {
+        await coachingAPI.markExerciseComplete(
+          'breathing',
+          currentPattern.total_duration,
+          currentPattern.technique
+        )
+      } catch (err) {
+        console.error('Failed to record exercise completion:', err)
+      }
+    }
+  }
 
   const handleStart = () => {
     setIsActive(true)
@@ -68,26 +133,90 @@ export function BreathingExercise({ onComplete }: BreathingExerciseProps) {
   const handleReset = () => {
     setIsActive(false)
     setPhase("inhale")
-    setTimeLeft(phaseConfig.inhale.duration)
+    if (patternSteps.length > 0) {
+      setTimeLeft(patternSteps[0].duration)
+    }
     setCyclesCompleted(0)
   }
 
   const progress = ((totalCycles - cyclesCompleted) / totalCycles) * 100
-  const currentConfig = phaseConfig[phase]
-  const phaseProgress = ((currentConfig.duration - timeLeft) / currentConfig.duration) * 100
+  
+  // Get current step info
+  const currentStep = patternSteps.find(step => step.phase === phase)
+  const currentConfig = currentStep ? {
+    duration: currentStep.duration,
+    label: currentStep.instruction,
+    color: phaseConfig[phase as keyof typeof phaseConfig]?.color || "text-primary"
+  } : phaseConfig[phase as keyof typeof phaseConfig]
+  
+  const phaseProgress = currentConfig ? ((currentConfig.duration - timeLeft) / currentConfig.duration) * 100 : 0
+
+  if (loading) {
+    return (
+      <Card>
+        <CardContent className="flex items-center justify-center p-8">
+          <Loader2 className="h-8 w-8 animate-spin" />
+          <span className="ml-2">Loading breathing exercises...</span>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  if (error) {
+    return (
+      <Card>
+        <CardContent className="p-8 text-center">
+          <p className="text-destructive">{error}</p>
+          <Button onClick={loadTechniques} className="mt-4">
+            Try Again
+          </Button>
+        </CardContent>
+      </Card>
+    )
+  }
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Heart className="h-6 w-6 text-success" />
-          4-7-8 Breathing Exercise
+          {currentPattern?.description || "Breathing Exercise"}
         </CardTitle>
         <CardDescription>
-          A proven technique to calm your nervous system. Complete {totalCycles} cycles.
+          {currentPattern ? `Complete ${totalCycles} cycles. ` : ''}
+          Choose a technique that works best for you.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        {/* Technique Selection */}
+        <div className="space-y-2">
+          <label className="text-sm font-medium">Choose Breathing Technique:</label>
+          <Select 
+            value={selectedTechnique} 
+            onValueChange={setSelectedTechnique}
+            disabled={isActive}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Select a breathing technique" />
+            </SelectTrigger>
+            <SelectContent>
+              {availableTechniques.map((technique) => (
+                <SelectItem key={technique.technique} value={technique.technique}>
+                  <div className="flex flex-col">
+                    <span className="font-medium">{technique.name}</span>
+                    <span className="text-xs text-muted-foreground">{technique.description}</span>
+                  </div>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {currentPattern && (
+            <div className="flex gap-2">
+              <Badge variant="outline">{currentPattern.total_duration}s total</Badge>
+              <Badge variant="outline">{totalCycles} cycles</Badge>
+            </div>
+          )}
+        </div>
         {/* Breathing Circle */}
         <div className="flex flex-col items-center justify-center py-8">
           <div
@@ -129,21 +258,25 @@ export function BreathingExercise({ onComplete }: BreathingExerciseProps) {
         </div>
 
         {/* Instructions */}
-        <Card className="border-primary/20 bg-primary/5">
-          <CardContent className="p-4">
-            <p className="mb-2 text-sm font-semibold">How it Works:</p>
-            <ul className="space-y-1 text-sm text-muted-foreground">
-              <li>• Inhale quietly through your nose for 4 seconds</li>
-              <li>• Hold your breath for 7 seconds</li>
-              <li>• Exhale completely through your mouth for 8 seconds</li>
-              <li>• Rest for 2 seconds before the next cycle</li>
-            </ul>
-          </CardContent>
-        </Card>
+        {currentPattern && (
+          <Card className="border-primary/20 bg-primary/5">
+            <CardContent className="p-4">
+              <p className="mb-2 text-sm font-semibold">How it Works:</p>
+              <ul className="space-y-1 text-sm text-muted-foreground">
+                {patternSteps.map((step, index) => (
+                  <li key={index}>• {step.instruction} ({step.duration}s)</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-muted-foreground">
+                <strong>Benefit:</strong> {availableTechniques.find(t => t.technique === selectedTechnique)?.benefit}
+              </p>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Controls */}
         <div className="flex gap-3">
-          {!isActive && cyclesCompleted < totalCycles && (
+          {!isActive && cyclesCompleted < totalCycles && currentPattern && (
             <Button onClick={handleStart} className="flex-1 gap-2">
               <Play className="h-4 w-4" />
               {cyclesCompleted === 0 ? "Start Exercise" : "Resume"}

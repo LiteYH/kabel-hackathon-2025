@@ -1,0 +1,365 @@
+[
+  {
+    "id": "70ea3134-2fae-4a9d-a1f9-f8a35e5f89a6",
+    "title": "STAR Method Framework",
+    "description": "Master the Situation, Task, Action, Result method for behavioral questions",
+    "content": "The STAR method is your secret weapon for behavioral interviews:\n\n**Situation**: Set the context with specific details\n\u2022 When and where did this happen?\n\u2022 Who was involved?\n\u2022 What were the circumstances?\n\n**Task**: Describe your responsibility\n\u2022 What was your role?\n\u2022 What needed to be accomplished?\n\u2022 What was at stake?\n\n**Action**: Explain what you did\n\u2022 What specific steps did you take?\n\u2022 How did you approach the problem?\n\u2022 What skills did you use?\n\n**Result**: Share the outcome\n\u2022 What was achieved?\n\u2022 What did you learn?\n\u2022 How did it benefit the team/company?\n\n**Pro Tips:**\n\u2022 Use recent examples (within 2 years)\n\u2022 Quantify results when possible\n\u2022 Practice 5-7 strong STAR stories\n\u2022 Prepare stories for different themes (leadership, teamwork, conflict resolution)",
+    "resource_type": "template",
+    "category": "behavioral",
+    "difficulty": "all_levels",
+    "estimated_time_minutes": 8,
+    "tags": [
+      "star method",
+      "behavioral questions",
+      "storytelling",
+      "framework"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "mobile_development",
+      "devops"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124669",
+    "updated_at": "2025-10-19 09:46:11.124702"
+  },
+  {
+    "id": "3c362c28-d531-4936-bc3a-bcccb59e1008",
+    "title": "Common Behavioral Questions & Approaches",
+    "description": "Strategic approaches to the most frequently asked behavioral questions",
+    "content": "**Leadership & Initiative:**\n\u2022 \"Tell me about a time you led a project\" \u2192 Focus on team coordination, decision-making, and results\n\u2022 \"Describe a time you took initiative\" \u2192 Show proactive problem-solving and ownership\n\n**Teamwork & Collaboration:**\n\u2022 \"Tell me about a challenging team situation\" \u2192 Demonstrate conflict resolution and communication\n\u2022 \"How do you handle disagreements?\" \u2192 Show respect, listening skills, and compromise\n\n**Problem-Solving:**\n\u2022 \"Describe a difficult technical challenge\" \u2192 Walk through your analytical process\n\u2022 \"Tell me about a time you failed\" \u2192 Show learning, growth, and resilience\n\n**Adaptability:**\n\u2022 \"How do you handle changing requirements?\" \u2192 Show flexibility and positive attitude\n\u2022 \"Tell me about learning something new\" \u2192 Demonstrate curiosity and learning ability\n\n**Key Success Factors:**\n\u2705 Be specific and detailed\n\u2705 Focus on your individual contributions\n\u2705 Show growth and learning\n\u2705 Connect to the role you're applying for\n\u2705 Practice out loud before interviews",
+    "resource_type": "guide",
+    "category": "behavioral",
+    "difficulty": "beginner",
+    "estimated_time_minutes": 12,
+    "tags": [
+      "behavioral questions",
+      "examples",
+      "preparation",
+      "common questions"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "mobile_development",
+      "devops",
+      "security"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124774",
+    "updated_at": "2025-10-19 09:46:11.124775"
+  },
+  {
+    "id": "3b54a439-cd0a-4d31-b409-0234bc11528d",
+    "title": "Technical Problem-Solving Framework",
+    "description": "Systematic approach to solving technical interview problems",
+    "content": "**The UMPIRE Method for Technical Problems:**\n\n**U - Understand**: Clarify the problem\n\u2022 Ask clarifying questions\n\u2022 Identify inputs, outputs, and constraints\n\u2022 Confirm edge cases\n\n**M - Match**: Connect to known patterns\n\u2022 What algorithms or data structures apply?\n\u2022 Have you seen similar problems?\n\u2022 What's the most relevant approach?\n\n**P - Plan**: Design your solution\n\u2022 Outline your approach step-by-step\n\u2022 Consider time/space complexity\n\u2022 Think about edge cases\n\n**I - Implement**: Write clean code\n\u2022 Start with a simple version\n\u2022 Use meaningful variable names\n\u2022 Add comments for complex logic\n\n**R - Review**: Test and optimize\n\u2022 Walk through with example inputs\n\u2022 Check edge cases\n\u2022 Optimize if needed\n\n**E - Evaluate**: Discuss trade-offs\n\u2022 Time and space complexity\n\u2022 Alternative approaches\n\u2022 Real-world considerations\n\n**Communication Tips:**\n\u2022 Think out loud throughout\n\u2022 Explain your reasoning\n\u2022 Ask for feedback\n\u2022 Stay calm and methodical",
+    "resource_type": "template",
+    "category": "technical",
+    "difficulty": "all_levels",
+    "estimated_time_minutes": 10,
+    "tags": [
+      "problem solving",
+      "technical interviews",
+      "algorithm",
+      "framework"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "data_structures_algorithms"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124808",
+    "updated_at": "2025-10-19 09:46:11.124809"
+  },
+  {
+    "id": "befb4394-75c4-4094-a678-99c25a4260eb",
+    "title": "System Design Interview Essentials",
+    "description": "Key concepts and approach for system design discussions",
+    "content": "**System Design Interview Process:**\n\n**1. Clarify Requirements (5-10 minutes)**\n\u2022 Functional requirements: What features?\n\u2022 Non-functional: Scale, performance, reliability\n\u2022 Constraints: Users, data size, traffic\n\n**2. High-Level Design (10-15 minutes)**\n\u2022 Start simple: client \u2192 server \u2192 database\n\u2022 Add major components: load balancer, cache, CDN\n\u2022 Sketch the overall architecture\n\n**3. Deep Dive (15-20 minutes)**\n\u2022 Database design and choice (SQL vs NoSQL)\n\u2022 API design and protocols\n\u2022 Caching strategies\n\u2022 Data flow and processing\n\n**4. Scale and Optimize (5-10 minutes)**\n\u2022 Identify bottlenecks\n\u2022 Horizontal vs vertical scaling\n\u2022 Monitoring and alerting\n\n**Key Components to Know:**\n\u2022 Load balancers (L4 vs L7)\n\u2022 Databases (SQL, NoSQL, NewSQL)\n\u2022 Caching (Redis, Memcached, CDN)\n\u2022 Message queues (Kafka, RabbitMQ)\n\u2022 Microservices architecture\n\n**Remember:**\n\u2022 No perfect solution exists\n\u2022 Trade-offs are expected\n\u2022 Ask questions throughout\n\u2022 Focus on fundamentals over complex details",
+    "resource_type": "guide",
+    "category": "system_design",
+    "difficulty": "intermediate",
+    "estimated_time_minutes": 15,
+    "tags": [
+      "system design",
+      "architecture",
+      "scalability",
+      "database"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "backend",
+      "full_stack",
+      "devops",
+      "system_design"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124824",
+    "updated_at": "2025-10-19 09:46:11.124824"
+  },
+  {
+    "id": "a0007569-64e5-4cb4-9f56-28a5f308ae10",
+    "title": "Clear Technical Communication",
+    "description": "How to explain complex technical concepts simply and effectively",
+    "content": "**The Art of Technical Communication:**\n\n**Start with the Big Picture**\n\u2022 Begin with context and purpose\n\u2022 Explain why before how\n\u2022 Use analogies when helpful\n\n**Structure Your Explanation**\n\u2022 Break complex topics into logical chunks\n\u2022 Use the \"inverted pyramid\" - most important first\n\u2022 Number your points for clarity\n\n**Adapt to Your Audience**\n\u2022 Gauge technical background\n\u2022 Adjust vocabulary accordingly\n\u2022 Check for understanding frequently\n\n**Use Visual Aids**\n\u2022 Draw diagrams when possible\n\u2022 Use concrete examples\n\u2022 Gestures can help explain concepts\n\n**Common Mistakes to Avoid:**\n\u274c Jumping straight into implementation details\n\u274c Using too much jargon without explanation\n\u274c Speaking too fast when nervous\n\u274c Assuming prior knowledge\n\n**Practice Scenarios:**\n\u2022 Explain recursion to a non-programmer\n\u2022 Describe your favorite project's architecture\n\u2022 Walk through debugging a complex issue\n\u2022 Justify a technology choice\n\n**Key Phrases:**\n\u2022 \"Let me break this down...\"\n\u2022 \"The key insight is...\"\n\u2022 \"To put it simply...\"\n\u2022 \"Does that make sense so far?\"\n\nRemember: Great engineers make complex things seem simple!",
+    "resource_type": "guide",
+    "category": "communication",
+    "difficulty": "all_levels",
+    "estimated_time_minutes": 8,
+    "tags": [
+      "communication",
+      "explanation",
+      "technical concepts",
+      "clarity"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "mobile_development",
+      "devops"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124838",
+    "updated_at": "2025-10-19 09:46:11.124838"
+  },
+  {
+    "id": "80b35402-617f-4421-b358-6606c3ff8ed6",
+    "title": "Interview Body Language & Presence",
+    "description": "Non-verbal communication tips for confident interview performance",
+    "content": "**Project Confidence Through Body Language:**\n\n**Before the Interview:**\n\u2022 Power pose for 2 minutes (hands on hips, chest open)\n\u2022 Practice firm handshake\n\u2022 Prepare your \"elevator pitch\" posture\n\n**During Virtual Interviews:**\n\u2022 Camera at eye level\n\u2022 Good lighting on your face\n\u2022 Minimize distracting background\n\u2022 Look at camera, not screen, when speaking\n\n**In-Person Presence:**\n\u2022 Arrive 10-15 minutes early\n\u2022 Maintain good posture throughout\n\u2022 Use open gestures (avoid crossing arms)\n\u2022 Lean slightly forward to show engagement\n\n**Voice and Speech:**\n\u2022 Speak clearly and at moderate pace\n\u2022 Use pauses for emphasis\n\u2022 Vary your tone to maintain interest\n\u2022 Project confidence in your voice\n\n**Managing Nerves:**\n\u2022 Deep breathing (4-7-8 technique)\n\u2022 Ground yourself (feel feet on floor)\n\u2022 Focus on the conversation, not judgment\n\u2022 Remember: they want you to succeed!\n\n**Active Listening Signals:**\n\u2022 Nod appropriately\n\u2022 Maintain appropriate eye contact\n\u2022 Ask follow-up questions\n\u2022 Summarize what you heard\n\n**Red Flags to Avoid:**\n\u274c Fidgeting or tapping\n\u274c Looking down frequently\n\u274c Monotone delivery\n\u274c Interrupting the interviewer\n\nYour presence speaks before you do!",
+    "resource_type": "tip",
+    "category": "communication",
+    "difficulty": "beginner",
+    "estimated_time_minutes": 6,
+    "tags": [
+      "body language",
+      "confidence",
+      "presence",
+      "virtual interviews"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "mobile_development",
+      "devops",
+      "security"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124855",
+    "updated_at": "2025-10-19 09:46:11.124855"
+  },
+  {
+    "id": "97b60b73-1f70-4bd6-a08c-9ed5ad9d652d",
+    "title": "Interview Preparation Checklist",
+    "description": "Complete checklist to ensure you're fully prepared for any interview",
+    "content": "**1 Week Before:**\n\u25a1 Research the company thoroughly\n\u25a1 Study the job description and requirements\n\u25a1 Prepare STAR method stories (5-7 examples)\n\u25a1 Review technical fundamentals\n\u25a1 Practice coding problems daily\n\u25a1 Prepare thoughtful questions to ask\n\n**3 Days Before:**\n\u25a1 Review your resume and portfolio\n\u25a1 Practice explaining your projects\n\u25a1 Do mock interviews with friends/family\n\u25a1 Prepare your outfit\n\u25a1 Plan your route and timing\n\n**Day Before:**\n\u25a1 Review company recent news/updates\n\u25a1 Organize documents and materials\n\u25a1 Get good night's sleep (7-8 hours)\n\u25a1 Prepare healthy breakfast\n\u25a1 Set up technology for virtual interviews\n\n**Day Of:**\n\u25a1 Eat nutritious breakfast\n\u25a1 Arrive 10-15 minutes early\n\u25a1 Bring extra copies of resume\n\u25a1 Have notebook and pen ready\n\u25a1 Turn off phone notifications\n\n**Questions to Prepare:**\n\u2022 Why do you want to work here?\n\u2022 Where do you see yourself in 5 years?\n\u2022 What's your greatest strength/weakness?\n\u2022 Why are you leaving your current role?\n\u2022 Tell me about a challenging project\n\n**Documents to Bring:**\n\u25a1 Multiple copies of resume\n\u25a1 Portfolio or work samples\n\u25a1 List of references\n\u25a1 Questions for the interviewer\n\u25a1 Notebook for taking notes\n\n**Technology Check (Virtual):**\n\u25a1 Test camera and microphone\n\u25a1 Stable internet connection\n\u25a1 Backup plan (phone hotspot)\n\u25a1 Quiet, professional environment\n\u25a1 All applications closed except interview platform\n\nPreparation builds confidence!",
+    "resource_type": "checklist",
+    "category": "preparation",
+    "difficulty": "all_levels",
+    "estimated_time_minutes": 5,
+    "tags": [
+      "preparation",
+      "checklist",
+      "organization",
+      "timeline"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "mobile_development",
+      "devops",
+      "security"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124868",
+    "updated_at": "2025-10-19 09:46:11.124868"
+  },
+  {
+    "id": "70294eb9-aa5d-4597-b1b9-486176a996cd",
+    "title": "Company Research Strategy",
+    "description": "How to research companies effectively and stand out with your knowledge",
+    "content": "**Essential Research Areas:**\n\n**Company Basics:**\n\u2022 Mission, vision, and values\n\u2022 Recent news and announcements\n\u2022 Company size and growth stage\n\u2022 Key products and services\n\u2022 Competitive landscape\n\n**Technical Stack:**\n\u2022 Technologies they use\n\u2022 Engineering blog posts\n\u2022 Open source contributions\n\u2022 Architecture decisions\n\u2022 Recent tech initiatives\n\n**Culture and People:**\n\u2022 Employee reviews (Glassdoor, Blind)\n\u2022 LinkedIn employee profiles\n\u2022 Company social media presence\n\u2022 DEI initiatives and values\n\u2022 Remote work policies\n\n**Financial Health:**\n\u2022 Revenue and funding (if public)\n\u2022 Recent investments or acquisitions\n\u2022 Market position and growth\n\u2022 Business model understanding\n\n**Where to Research:**\n\u2022 Company website and blog\n\u2022 LinkedIn company page\n\u2022 Crunchbase for startup info\n\u2022 GitHub for technical projects\n\u2022 News articles and press releases\n\u2022 Employee interviews and podcasts\n\n**Questions This Research Enables:**\n\u2022 \"I saw your recent announcement about X...\"\n\u2022 \"Your engineering blog post on Y was fascinating...\"\n\u2022 \"How does your team approach Z challenge?\"\n\u2022 \"What excited you most about joining this company?\"\n\n**Red Flags to Watch For:**\n\u274c High employee turnover\n\u274c Consistent negative reviews\n\u274c Lack of diversity\n\u274c Unclear business model\n\u274c Toxic culture reports\n\n**Turning Research into Interview Gold:**\n\u2022 Reference specific company achievements\n\u2022 Ask informed questions about challenges\n\u2022 Connect your experience to their needs\n\u2022 Show genuine interest in their mission\n\nKnowledge demonstrates genuine interest!",
+    "resource_type": "guide",
+    "category": "preparation",
+    "difficulty": "intermediate",
+    "estimated_time_minutes": 12,
+    "tags": [
+      "company research",
+      "preparation",
+      "due diligence",
+      "culture"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "mobile_development",
+      "devops",
+      "security"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124879",
+    "updated_at": "2025-10-19 09:46:11.124880"
+  },
+  {
+    "id": "9c864e1d-e8dd-4da9-aaa7-fe1bc3ad3ccd",
+    "title": "Coding Interview Best Practices",
+    "description": "Proven strategies for excelling in coding interviews",
+    "content": "**Before You Code:**\n\n**Understand the Problem (5 minutes)**\n\u2022 Read the problem twice\n\u2022 Ask clarifying questions\n\u2022 Identify inputs, outputs, constraints\n\u2022 Work through examples manually\n\n**Plan Your Approach (3-5 minutes)**\n\u2022 Discuss multiple approaches\n\u2022 Choose the most appropriate one\n\u2022 Estimate time/space complexity\n\u2022 Consider edge cases\n\n**Code Like a Pro:**\n\u2022 Use descriptive variable names\n\u2022 Write clean, readable code\n\u2022 Add comments for complex logic\n\u2022 Use helper functions when appropriate\n\n**Testing Strategy:**\n\u2022 Walk through with provided examples\n\u2022 Test edge cases (empty input, single element)\n\u2022 Consider negative scenarios\n\u2022 Trace through your logic step by step\n\n**Optimization Tips:**\n\u2022 Start with a working solution\n\u2022 Optimize only if asked or time permits\n\u2022 Explain trade-offs clearly\n\u2022 Consider different data structures\n\n**Common Patterns to Master:**\n\u2022 Two pointers technique\n\u2022 Sliding window\n\u2022 Hash maps for lookup\n\u2022 Stack for parsing/validation\n\u2022 Queue for BFS\n\u2022 Recursion and dynamic programming\n\n**Communication During Coding:**\n\u2022 Explain your thought process\n\u2022 Narrate what you're writing\n\u2022 Ask for feedback on your approach\n\u2022 Stay calm if you get stuck\n\n**If You Get Stuck:**\n\u2022 Step back and restate the problem\n\u2022 Try a simpler version first\n\u2022 Ask for a hint\n\u2022 Think out loud about alternatives\n\n**Time Management:**\n\u2022 Aim for solution in 20-25 minutes\n\u2022 Leave 5-10 minutes for testing\n\u2022 Don't optimize prematurely\n\u2022 It's okay to start with brute force\n\nThe goal is clear thinking under pressure!",
+    "resource_type": "guide",
+    "category": "coding",
+    "difficulty": "intermediate",
+    "estimated_time_minutes": 10,
+    "tags": [
+      "coding interview",
+      "algorithms",
+      "best practices",
+      "strategy"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "data_structures_algorithms"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124892",
+    "updated_at": "2025-10-19 09:46:11.124893"
+  },
+  {
+    "id": "42f4d090-e84d-4dc9-9c16-f3f7aaa7946c",
+    "title": "Quick Reference: Data Structures & Algorithms",
+    "description": "Essential DS&A concepts with time complexities for interviews",
+    "content": "**Arrays & Strings:**\n\u2022 Access: O(1), Search: O(n), Insert/Delete: O(n)\n\u2022 Two pointers, sliding window techniques\n\u2022 String manipulation and parsing\n\n**Linked Lists:**\n\u2022 Access/Search: O(n), Insert/Delete: O(1)\n\u2022 Fast/slow pointers for cycle detection\n\u2022 Reverse linked list pattern\n\n**Stacks & Queues:**\n\u2022 All operations: O(1)\n\u2022 Stack: LIFO, parentheses matching, expression evaluation\n\u2022 Queue: FIFO, BFS, sliding window maximum\n\n**Hash Tables:**\n\u2022 Average case all operations: O(1)\n\u2022 Trade space for time\n\u2022 Handle collisions with chaining or open addressing\n\n**Trees & Graphs:**\n\u2022 Binary Tree: Insert/Delete/Search: O(log n) balanced, O(n) worst\n\u2022 DFS: recursion or stack, O(V + E)\n\u2022 BFS: queue, O(V + E), shortest path in unweighted\n\n**Sorting Algorithms:**\n\u2022 Quick Sort: O(n log n) average, O(n\u00b2) worst\n\u2022 Merge Sort: O(n log n) always, stable\n\u2022 Heap Sort: O(n log n), in-place\n\n**Dynamic Programming:**\n\u2022 Overlapping subproblems + optimal substructure\n\u2022 Memoization (top-down) vs tabulation (bottom-up)\n\u2022 Classic: Fibonacci, knapsack, longest subsequence\n\n**Key Problem Patterns:**\n\u2022 Two Sum \u2192 Hash map for O(1) lookup\n\u2022 Reverse linked list \u2192 Iterative with 3 pointers\n\u2022 Valid parentheses \u2192 Stack for matching\n\u2022 Binary tree traversal \u2192 DFS recursive/iterative\n\u2022 Graph shortest path \u2192 BFS or Dijkstra\n\n**Space-Time Trade-offs:**\n\u2022 Can you reduce time complexity with extra space?\n\u2022 Can you solve in-place to reduce space?\n\u2022 When is O(n) space acceptable vs O(1)?\n\n**Quick Complexity Reference:**\n\u2022 O(1) - Hash map access, array index\n\u2022 O(log n) - Binary search, balanced tree\n\u2022 O(n) - Linear scan, simple graph traversal\n\u2022 O(n log n) - Efficient sorting, divide & conquer\n\u2022 O(n\u00b2) - Nested loops, naive sorting\n\nPractice these patterns daily!",
+    "resource_type": "template",
+    "category": "coding",
+    "difficulty": "advanced",
+    "estimated_time_minutes": 8,
+    "tags": [
+      "data structures",
+      "algorithms",
+      "complexity",
+      "reference",
+      "cheat sheet"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "backend",
+      "full_stack",
+      "data_structures_algorithms"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124905",
+    "updated_at": "2025-10-19 09:46:11.124906"
+  },
+  {
+    "id": "9aab5149-782a-470f-84ea-346f1acda846",
+    "title": "Handling Interview Anxiety",
+    "description": "Practical techniques for managing nerves and staying confident",
+    "content": "**Pre-Interview Anxiety Management:**\n\n**Physical Preparation:**\n\u2022 Exercise regularly (releases endorphins)\n\u2022 Practice deep breathing (4-7-8 technique)\n\u2022 Get adequate sleep (7-8 hours)\n\u2022 Eat balanced meals, avoid excessive caffeine\n\n**Mental Preparation:**\n\u2022 Visualize successful interview scenarios\n\u2022 Practice positive self-talk\n\u2022 Prepare for common questions\n\u2022 Remember: you're evaluating them too!\n\n**Day-of Strategies:**\n\u2022 Arrive early but not too early (10-15 minutes)\n\u2022 Listen to calming music beforehand\n\u2022 Review key points briefly, don't cram\n\u2022 Use bathroom and check appearance\n\n**During the Interview:**\n\u2022 Focus on breathing (slow, deep breaths)\n\u2022 Take a moment to think before answering\n\u2022 It's okay to ask for clarification\n\u2022 Remember: silence while thinking is normal\n\n**Reframe Your Mindset:**\n\u2022 \"I'm having a conversation\" vs \"I'm being judged\"\n\u2022 \"I'm learning about this role\" vs \"I must impress them\"\n\u2022 \"They want me to succeed\" vs \"They're trying to catch me\"\n\u2022 \"I have valuable skills to offer\" vs \"I hope I'm good enough\"\n\n**Common Anxiety Triggers & Solutions:**\n\u2022 Blank mind \u2192 Prepare and practice key stories\n\u2022 Imposter syndrome \u2192 List your genuine accomplishments\n\u2022 Fear of technical questions \u2192 Practice coding out loud\n\u2022 Worry about salary negotiation \u2192 Research and prepare ranges\n\n**Emergency Calm-Down Techniques:**\n\u2022 5-4-3-2-1 grounding (5 things you see, 4 you hear, etc.)\n\u2022 Clench and release fists under the table\n\u2022 Smile genuinely (releases endorphins)\n\u2022 Focus on your feet touching the ground\n\n**After Difficult Questions:**\n\u2022 \"That's a great question, let me think...\"\n\u2022 \"I want to give you a thoughtful answer...\"\n\u2022 \"Could you clarify what you're looking for?\"\n\u2022 \"I'm not sure about X, but here's how I'd approach it...\"\n\n**Remember:**\n\u2022 Every experienced person has felt this way\n\u2022 Nervousness shows you care about the opportunity\n\u2022 Authentic enthusiasm is more valuable than perfection\n\u2022 The right company will appreciate your genuine self\n\nYour anxiety doesn't define your abilities!",
+    "resource_type": "tip",
+    "category": "general",
+    "difficulty": "all_levels",
+    "estimated_time_minutes": 7,
+    "tags": [
+      "anxiety",
+      "confidence",
+      "mental health",
+      "mindset",
+      "stress management"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "mobile_development",
+      "devops",
+      "security"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124925",
+    "updated_at": "2025-10-19 09:46:11.124925"
+  },
+  {
+    "id": "8617a72c-d00e-4f83-9e85-99392ce3ad0c",
+    "title": "Questions to Ask Your Interviewer",
+    "description": "Strategic questions that demonstrate your interest and help you evaluate the role",
+    "content": "**Questions About the Role:**\n\u2022 \"What does a typical day/week look like in this position?\"\n\u2022 \"What are the biggest challenges facing the team right now?\"\n\u2022 \"How do you measure success in this role?\"\n\u2022 \"What opportunities are there for growth and learning?\"\n\u2022 \"Who would I be working most closely with?\"\n\n**Technical & Process Questions:**\n\u2022 \"What's your development process like? (CI/CD, code reviews, etc.)\"\n\u2022 \"How do you handle technical debt and refactoring?\"\n\u2022 \"What tools and technologies does the team use daily?\"\n\u2022 \"How do you approach testing and quality assurance?\"\n\u2022 \"What's the architecture like for your main products?\"\n\n**Company Culture & Team:**\n\u2022 \"What do you enjoy most about working here?\"\n\u2022 \"How would you describe the company culture?\"\n\u2022 \"What does work-life balance look like on your team?\"\n\u2022 \"How does the company support professional development?\"\n\u2022 \"What's the most exciting project the team is working on?\"\n\n**Strategic & Business:**\n\u2022 \"What are the company's biggest priorities this year?\"\n\u2022 \"How does this team contribute to the overall business goals?\"\n\u2022 \"What are the biggest opportunities and challenges ahead?\"\n\u2022 \"How has the company evolved in the past few years?\"\n\n**Management & Leadership:**\n\u2022 \"What's your management style?\" (if interviewing with manager)\n\u2022 \"How do you provide feedback and support growth?\"\n\u2022 \"How are decisions made within the team?\"\n\u2022 \"What does career progression look like here?\"\n\n**Next Steps & Timeline:**\n\u2022 \"What are the next steps in the process?\"\n\u2022 \"When do you hope to make a decision?\"\n\u2022 \"Is there anything else I can provide to help with your decision?\"\n\u2022 \"Are there any concerns about my background I could address?\"\n\n**Questions to Avoid (Save for Later):**\n\u274c Salary and benefits (unless they bring it up)\n\u274c Vacation time and PTO policies\n\u274c Remote work policies (unless relevant to role)\n\u274c Negative questions about company problems\n\n**Power Questions That Impress:**\n\u2022 \"Based on our conversation, where do you see the biggest opportunity for impact?\"\n\u2022 \"What would make someone exceptionally successful in this role?\"\n\u2022 \"How do you see this role evolving as the company grows?\"\n\u2022 \"What's something you wish you knew when you started here?\"\n\n**Preparation Tips:**\n\u2022 Research company-specific questions\n\u2022 Prepare 5-7 thoughtful questions\n\u2022 Listen during interview for follow-up opportunities\n\u2022 Take notes on their answers\n\nRemember: You're interviewing them too!",
+    "resource_type": "template",
+    "category": "general",
+    "difficulty": "all_levels",
+    "estimated_time_minutes": 6,
+    "tags": [
+      "questions",
+      "strategy",
+      "evaluation",
+      "conversation"
+    ],
+    "external_url": null,
+    "video_url": null,
+    "views": 0,
+    "likes": 0,
+    "cs_fields": [
+      "frontend",
+      "backend",
+      "full_stack",
+      "mobile_development",
+      "devops",
+      "security"
+    ],
+    "prerequisites": [],
+    "created_at": "2025-10-19 09:46:11.124937",
+    "updated_at": "2025-10-19 09:46:11.124937"
+  }
+]

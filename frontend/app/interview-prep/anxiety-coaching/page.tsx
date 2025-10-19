@@ -1,12 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Navigation } from "@/components/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { BreathingExercise } from "@/components/breathing-exercise"
-import { Heart, Brain, Sparkles, BookOpen, Play, CheckCircle2 } from "lucide-react"
+import { Heart, Brain, Sparkles, BookOpen, Play, CheckCircle2, Loader2, TrendingUp } from "lucide-react"
+import { coachingAPI, DailyProgress, VisualizationScript } from "@/lib/coaching-api"
 
 const techniques = [
   {
@@ -117,11 +118,64 @@ const quickTips = [
 export default function AnxietyCoachingPage() {
   const [selectedTechnique, setSelectedTechnique] = useState<string | null>(null)
   const [completedExercises, setCompletedExercises] = useState<string[]>([])
+  const [dailyProgress, setDailyProgress] = useState<DailyProgress | null>(null)
+  const [streakInfo, setStreakInfo] = useState<any>(null)
+  const [visualizationScript, setVisualizationScript] = useState<VisualizationScript | null>(null)
+  const [personalizedAffirmations, setPersonalizedAffirmations] = useState<string[]>([])
+  const [loading, setLoading] = useState(true)
 
-  const markComplete = (id: string) => {
+  useEffect(() => {
+    loadProgressData()
+  }, [])
+
+  const loadProgressData = async () => {
+    try {
+      const [progress, streak, visualization, keithAffirmations] = await Promise.all([
+        coachingAPI.getDailyProgress(),
+        coachingAPI.getStreakInfo(),
+        coachingAPI.getVisualizationScript(),
+        coachingAPI.getPersonalizedAffirmations()
+      ])
+      
+      setDailyProgress(progress)
+      setStreakInfo(streak)
+      setVisualizationScript(visualization)
+      setPersonalizedAffirmations(keithAffirmations.affirmations)
+      setCompletedExercises(progress.exercises_completed)
+      setLoading(false)
+    } catch (error) {
+      console.error('Failed to load progress data:', error)
+      setLoading(false)
+    }
+  }
+
+  const markComplete = async (id: string) => {
     if (!completedExercises.includes(id)) {
       setCompletedExercises([...completedExercises, id])
+      
+      // Record completion with API
+      try {
+        await coachingAPI.markExerciseComplete(id, 120) // 2 minutes default
+        // Reload progress to get updated data
+        loadProgressData()
+      } catch (error) {
+        console.error('Failed to record exercise completion:', error)
+      }
     }
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navigation />
+        <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="h-8 w-8 animate-spin mr-2" />
+            <span>Loading anxiety coaching...</span>
+          </div>
+        </main>
+      </div>
+    )
   }
 
   return (
@@ -137,32 +191,47 @@ export default function AnxietyCoachingPage() {
         </div>
 
         {/* Progress */}
-        <Card className="mb-8 border-success/20 bg-success/5">
-          <CardContent className="flex items-center justify-between p-6">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">Exercises Completed</p>
-              <p className="text-2xl font-bold">
-                {completedExercises.length} / {techniques.length}
-              </p>
-            </div>
-            <div className="flex gap-2">
-              {techniques.map((technique) => (
-                <div
-                  key={technique.id}
-                  className={`flex h-10 w-10 items-center justify-center rounded-full ${
-                    completedExercises.includes(technique.id) ? "bg-success text-success-foreground" : "bg-muted"
-                  }`}
-                >
-                  {completedExercises.includes(technique.id) ? (
-                    <CheckCircle2 className="h-5 w-5" />
-                  ) : (
-                    <technique.icon className="h-5 w-5" />
-                  )}
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+        <div className="grid gap-4 md:grid-cols-2 mb-8">
+          <Card className="border-success/20 bg-success/5">
+            <CardContent className="flex items-center justify-between p-6">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Exercises Today</p>
+                <p className="text-2xl font-bold">
+                  {dailyProgress?.exercises_completed?.length || 0} / {techniques.length}
+                </p>
+              </div>
+              <div className="flex gap-2">
+                {techniques.map((technique) => (
+                  <div
+                    key={technique.id}
+                    className={`flex h-10 w-10 items-center justify-center rounded-full ${
+                      dailyProgress?.exercises_completed?.includes(technique.id) ? "bg-success text-success-foreground" : "bg-muted"
+                    }`}
+                  >
+                    {dailyProgress?.exercises_completed?.includes(technique.id) ? (
+                      <CheckCircle2 className="h-5 w-5" />
+                    ) : (
+                      <technique.icon className="h-5 w-5" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-primary/20 bg-primary/5">
+            <CardContent className="flex items-center justify-between p-6">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Current Streak</p>
+                <p className="text-2xl font-bold">{streakInfo?.current_streak || 0} days</p>
+                <p className="text-xs text-muted-foreground">
+                  {dailyProgress?.total_time_minutes || 0} minutes today
+                </p>
+              </div>
+              <TrendingUp className="h-8 w-8 text-primary" />
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Techniques Grid */}
         {!selectedTechnique ? (
@@ -206,26 +275,27 @@ export default function AnxietyCoachingPage() {
 
             {selectedTechnique === "breathing" && <BreathingExercise onComplete={() => markComplete("breathing")} />}
 
-            {selectedTechnique === "visualization" && (
+            {selectedTechnique === "visualization" && visualizationScript && (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Brain className="h-6 w-6 text-primary" />
-                    Guided Visualization
+                    {visualizationScript.title}
                   </CardTitle>
                   <CardDescription>
-                    Follow these steps to visualize yourself succeeding in your interview
+                    {visualizationScript.description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {visualizationSteps.map((item) => (
+                  {visualizationScript.steps.map((item) => (
                     <div key={item.step} className="flex gap-4">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">
                         {item.step}
                       </div>
                       <div className="flex-1">
                         <h3 className="mb-1 font-semibold">{item.title}</h3>
-                        <p className="text-sm text-muted-foreground">{item.description}</p>
+                        <p className="text-sm text-muted-foreground">{item.script}</p>
+                        <p className="text-xs text-muted-foreground mt-1">Duration: {item.duration}s</p>
                       </div>
                     </div>
                   ))}
@@ -235,7 +305,7 @@ export default function AnxietyCoachingPage() {
                       <p className="text-sm">
                         <strong>Pro Tip:</strong> Practice this visualization daily in the week leading up to your
                         interview. The more you visualize success, the more natural it will feel in the actual
-                        interview.
+                        interview. Total duration: {visualizationScript.total_duration} seconds.
                       </p>
                     </CardContent>
                   </Card>
@@ -252,15 +322,15 @@ export default function AnxietyCoachingPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Sparkles className="h-6 w-6 text-accent" />
-                    Positive Affirmations
+                    Keith's Personalized Affirmations
                   </CardTitle>
                   <CardDescription>
-                    Read these affirmations aloud to build confidence and reduce anxiety
+                    Affirmations based on your hackathon victories and technical achievements
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="space-y-3">
-                    {affirmations.map((affirmation, i) => (
+                    {personalizedAffirmations.map((affirmation, i) => (
                       <Card key={i} className="border-accent/20 bg-accent/5">
                         <CardContent className="p-4">
                           <p className="text-center font-medium">{affirmation}</p>
@@ -273,8 +343,8 @@ export default function AnxietyCoachingPage() {
                     <CardContent className="p-4">
                       <p className="text-sm">
                         <strong>How to Use:</strong> Read each affirmation slowly and with intention. Say them out loud
-                        if possible. Repeat the ones that resonate most with you. Practice these daily, especially
-                        before interviews.
+                        if possible. These are personalized based on your hackathon wins and technical expertise.
+                        Practice these daily, especially before interviews.
                       </p>
                     </CardContent>
                   </Card>

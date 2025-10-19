@@ -1,0 +1,172 @@
+[
+  {
+    "id": "e24fe5e4-539a-43ff-b145-81f3ef56af08",
+    "prompt": "Explain the difference between REST and GraphQL APIs. When would you choose one over the other?",
+    "cs_field": "full_stack",
+    "subcategory": "API Design",
+    "question_type": "technical",
+    "difficulty": "intermediate",
+    "expected_points": [
+      {
+        "id": "1",
+        "bullet_text": "Compare request/response patterns",
+        "explanation": "REST uses multiple endpoints vs GraphQL single endpoint"
+      },
+      {
+        "id": "2",
+        "bullet_text": "Discuss data fetching efficiency",
+        "explanation": "GraphQL allows precise data fetching, REST may over-fetch"
+      },
+      {
+        "id": "3",
+        "bullet_text": "Consider caching and tooling ecosystem",
+        "explanation": "REST has mature caching, GraphQL has powerful dev tools"
+      }
+    ],
+    "time_hint_minutes": 5,
+    "tags": [
+      "API",
+      "GraphQL",
+      "REST",
+      "architecture"
+    ],
+    "source_url": null,
+    "created_at": "2025-10-18T20:37:35.293375"
+  },
+  {
+    "id": "d012f3e4-a8ce-433c-bd5d-8fac0096cbd1",
+    "prompt": "Describe a challenging project where you had to coordinate with multiple team members. How did you ensure success?",
+    "cs_field": "it_management",
+    "subcategory": "Team Leadership",
+    "question_type": "behavioral",
+    "difficulty": "intermediate",
+    "expected_points": [
+      {
+        "id": "1",
+        "bullet_text": "Describe the challenging situation clearly",
+        "explanation": "Set context: team size, project complexity, timeline constraints"
+      },
+      {
+        "id": "2",
+        "bullet_text": "Explain coordination strategies used",
+        "explanation": "Communication tools, meeting cadence, task delegation methods"
+      },
+      {
+        "id": "3",
+        "bullet_text": "Quantify the successful outcomes",
+        "explanation": "Metrics: delivery time, quality measures, team satisfaction"
+      }
+    ],
+    "time_hint_minutes": 4,
+    "tags": [
+      "leadership",
+      "teamwork",
+      "project management",
+      "communication"
+    ],
+    "source_url": null,
+    "created_at": "2025-10-18T20:37:35.295389"
+  },
+  {
+    "id": "04cece61-e951-4679-b3d9-8352652976b9",
+    "prompt": "Design a URL shortening service like bit.ly. Consider scalability for millions of users.",
+    "cs_field": "system_design",
+    "subcategory": "Scalable Systems",
+    "question_type": "system_design",
+    "difficulty": "advanced",
+    "expected_points": [
+      {
+        "id": "1",
+        "bullet_text": "Define requirements and scale estimates",
+        "explanation": "Read/write ratio, storage needs, performance targets"
+      },
+      {
+        "id": "2",
+        "bullet_text": "Design core components and data flow",
+        "explanation": "URL encoding, database schema, caching layers"
+      },
+      {
+        "id": "3",
+        "bullet_text": "Address scalability and reliability concerns",
+        "explanation": "Load balancing, database sharding, monitoring"
+      }
+    ],
+    "time_hint_minutes": 15,
+    "tags": [
+      "system design",
+      "scalability",
+      "databases",
+      "caching"
+    ],
+    "source_url": null,
+    "created_at": "2025-10-18T20:37:35.295389"
+  },
+  {
+    "id": "136aa033-7bd8-4cf2-b0b7-833d5c716ce3",
+    "prompt": "How would you optimize a React application that's experiencing slow performance?",
+    "cs_field": "frontend",
+    "subcategory": "Performance Optimization",
+    "question_type": "technical",
+    "difficulty": "intermediate",
+    "expected_points": [
+      {
+        "id": "1",
+        "bullet_text": "Identify performance bottlenecks",
+        "explanation": "Profiling tools, bundle analysis, runtime performance"
+      },
+      {
+        "id": "2",
+        "bullet_text": "Apply React-specific optimizations",
+        "explanation": "Memo, useMemo, useCallback, code splitting"
+      },
+      {
+        "id": "3",
+        "bullet_text": "Implement broader performance strategies",
+        "explanation": "Lazy loading, CDN usage, image optimization"
+      }
+    ],
+    "time_hint_minutes": 6,
+    "tags": [
+      "react",
+      "performance",
+      "optimization",
+      "javascript"
+    ],
+    "source_url": null,
+    "created_at": "2025-10-18T20:37:35.295389"
+  },
+  {
+    "id": "c1181d81-e88b-49f1-87dc-d86685eb2daf",
+    "prompt": "Explain your approach to evaluating and selecting machine learning models for a new project.",
+    "cs_field": "data_ml",
+    "subcategory": "Model Selection",
+    "question_type": "technical",
+    "difficulty": "advanced",
+    "expected_points": [
+      {
+        "id": "1",
+        "bullet_text": "Define problem type and success metrics",
+        "explanation": "Classification vs regression, business KPIs, model constraints"
+      },
+      {
+        "id": "2",
+        "bullet_text": "Describe model comparison methodology",
+        "explanation": "Cross-validation, baseline comparison, statistical significance"
+      },
+      {
+        "id": "3",
+        "bullet_text": "Consider deployment and maintenance factors",
+        "explanation": "Inference speed, model interpretability, retraining needs"
+      }
+    ],
+    "time_hint_minutes": 8,
+    "tags": [
+      "machine learning",
+      "model selection",
+      "evaluation",
+      "metrics"
+    ],
+    "source_url": null,
+    "created_at": "2025-10-18T20:37:35.295389"
+  }
+]

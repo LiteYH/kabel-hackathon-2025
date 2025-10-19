@@ -22,4 +22,4 @@ class Item(ItemBase):
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
     class Config:
-        orm_mode = True
+        from_attributes = True
