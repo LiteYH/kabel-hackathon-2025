@@ -1,0 +1,11 @@
+[
+  {
+    "id": "job-1",
+    "title": "Senior Frontend Engineer",
+    "company": "TechCorp",
+    "location": "San Francisco, CA (Remote)",
+    "salary": "$140k - $180k",
+    "matchPercentage": 92,
+    "description": "A design-focused frontend role working on high-impact user interfaces."
+  }
+]

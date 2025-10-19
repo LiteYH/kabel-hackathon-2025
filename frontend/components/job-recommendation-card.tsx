@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import type { JobRecommendation } from "@/lib/mock-data"
+import { addToSelection } from "@/lib/selection"
 import {
   CheckCircle2,
   XCircle,
@@ -25,6 +26,7 @@ interface JobRecommendationCardProps {
 
 export function JobRecommendationCard({ job }: JobRecommendationCardProps) {
   const [isExpanded, setIsExpanded] = useState(false)
+  const [saved, setSaved] = useState(false)
 
   const getMatchColor = (percentage: number) => {
     if (percentage >= 90) return "text-success"
@@ -67,7 +69,28 @@ export function JobRecommendationCard({ job }: JobRecommendationCardProps) {
               </span>
             </CardDescription>
           </div>
-          <Button className="shrink-0">Apply Now</Button>
+          <div className="flex flex-col gap-2">
+            <Button className="shrink-0">Apply Now</Button>
+            <Button
+              variant={saved ? "secondary" : "outline"}
+              size="sm"
+              onClick={() => {
+                addToSelection({
+                  id: job.jobId?.toString() ?? job.title,
+                  title: job.title,
+                  company: job.company,
+                  location: job.location,
+                  salary: job.salary,
+                  matchPercentage: job.matchPercentage,
+                  description: job.description,
+                })
+                setSaved(true)
+                setTimeout(() => setSaved(false), 2500)
+              }}
+            >
+              {saved ? "Added to Selection" : "Activate Reflection Mode"}
+            </Button>
+          </div>
         </div>
       </CardHeader>
 
