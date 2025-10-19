@@ -132,7 +132,7 @@ export default function SelectionPage() {
         {/* Sticky header so top buttons remain visible while scrolling */}
         <div className="sticky top-0 z-20 mb-6 bg-card/80 backdrop-blur-sm py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold">My Selection List</h1>
+            <h1 className="text-3xl font-bold">My Reflection List</h1>
             <div className="flex items-center gap-3">
               <Link href="/recommendations">
                 <Button variant="ghost">Back to Recommendations</Button>

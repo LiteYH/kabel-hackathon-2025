@@ -18,7 +18,7 @@ import { Briefcase, Target, Video, Users, TrendingUp, User, Settings, LogOut } f
 const navItems = [
   { href: "/", label: "Dashboard", icon: TrendingUp },
   { href: "/recommendations", label: "Recommendations", icon: Target },
-  { href: "/selection", label: "My Selection List", icon: Target },
+  { href: "/selection", label: "My Reflection List", icon: Target },
   { href: "/interview-prep", label: "Interview Prep", icon: Briefcase },
   { href: "/showcase", label: "Showcase Me", icon: Video },
   { href: "/mentors", label: "Find Mentors", icon: Users },
