@@ -1,0 +1,49 @@
+[
+  {
+    "id": "insight-1",
+    "tone": "encouraging",
+    "pros": [
+      "Clear technical fit: the role leverages your strongest skills (React, TypeScript).",
+      "Strong compensation band and remote-friendly policy that supports work-life balance.",
+      "Concrete opportunities for front-end ownership and cross-functional collaboration."
+    ],
+    "cons": [
+      "Requires a higher level of test automation (Jest/Cypress) which you may need to invest time in.",
+      "The team operates in a different timezone; synchronous meetings may increase cognitive load.",
+      "Some missing backend expectations (GraphQL) may require ramp-up time."
+    ],
+    "culture": "Values: product-driven, fast-feedback loops. Prefers engineers who ship quickly and iterate. This may reward high-autonomy contributors but can feel intense if you prefer slower, deliberate processes.",
+    "forecast": "In 12-24 months, you are likely to grow into a senior tech lead role if you invest in testing and backend familiarity. Expect accelerated skill growth but plan for short sprints of heavy work.",
+    "emotional": "Pause and take three deep breaths. Jot down whether you value rapid growth over long-term predictability right now. If rapid mastery and visibility excite you, this is promising."
+  },
+  {
+    "id": "insight-2",
+    "tone": "balanced",
+    "pros": [
+      "Good alignment with current career trajectory; responsibilities match your experience level.",
+      "Mentorship culture with documented onboarding paths (reduces early anxiety)."
+    ],
+    "cons": [
+      "Some role ambiguity in ownership that could lead to unclear expectations.",
+      "Relocation or hybrid work may disrupt routines if you prefer fully remote positions."
+    ],
+    "culture": "Values: collaboration and documentation. Likely to have structured engineering practices and visible growth paths.",
+    "forecast": "Steady career progress with a predictable growth curve. If you prefer steady improvement over fast promotion, this aligns well.",
+    "emotional": "Try listing the top 3 things you want from your next role: mentorship, domain impact, and compensation. Match them against this offer."
+  },
+  {
+    "id": "insight-3",
+    "tone": "cautious",
+    "pros": [
+      "Competitive salary for the region and room for negotiation.",
+      "Opportunity to learn new infrastructure skills (Docker, MongoDB) which broaden your toolkit."
+    ],
+    "cons": [
+      "Early-stage company with less mature processes; could mean long hours and frequent context switching.",
+      "Some expected skills are outside your current comfort zone, so initial ramp-up may be steep."
+    ],
+    "culture": "Values: rapid experimentation and product-market fit; may expect multi-role contributors who can adapt quickly.",
+    "forecast": "High learning velocity; career acceleration is possible but carries risk of burnout if unchecked.",
+    "emotional": "Set a personal boundary (e.g., max weekly hours) before engaging in interviews to protect your wellbeing."
+  }
+]
