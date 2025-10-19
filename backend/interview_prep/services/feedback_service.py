@@ -35,6 +35,12 @@ class FeedbackService:
             
             # Test API key validity
             if not settings.google_api_key or settings.google_api_key == "your_google_gemini_api_key_here":
+                print("⚠️  WARNING: Google Gemini API key not configured!")
+                print("📝 To enable real AI feedback:")
+                print("   1. Get your API key from: https://makersuite.google.com/app/apikey")
+                print("   2. Create a .env file in the backend directory")
+                print("   3. Add: GOOGLE_API_KEY=your_actual_api_key_here")
+                print("   4. Restart the backend server")
                 raise ValueError("Google Gemini API key is required but not provided")
             
             # Initialize Gemini with correct model name

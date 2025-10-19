@@ -8,6 +8,7 @@ from interview_prep.routers import coaching
 from interview_prep.routers import feedback
 from interview_prep.routers import history
 from interview_prep.routers import resources
+from interview_prep.routers import mock_interview
 
 app = FastAPI(title=settings.project_name)
 
@@ -32,3 +33,4 @@ app.include_router(coaching.router, prefix="/api/v1/interview-prep")
 app.include_router(feedback.router, prefix="/api/v1/interview-prep")
 app.include_router(history.router, prefix="/api/v1/interview-prep")
 app.include_router(resources.router, prefix="/api/v1/interview-prep")
+app.include_router(mock_interview.router, prefix="/api/v1/interview-prep")

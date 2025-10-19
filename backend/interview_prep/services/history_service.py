@@ -72,16 +72,59 @@ class HistoryService:
     def get_recent_sessions(self, limit: int = 10) -> List[SessionHistory]:
         """Get recent practice sessions for UI display"""
         try:
-            with open(self.session_history_file, 'r') as f:
-                history_data = json.load(f)
+            sessions = []
             
-            # Convert to SessionHistory objects and sort by date
-            sessions = [SessionHistory(**session) for session in history_data]
+            # Load regular practice sessions
+            try:
+                with open(self.session_history_file, 'r') as f:
+                    history_data = json.load(f)
+                
+                # Convert to SessionHistory objects
+                practice_sessions = [SessionHistory(**session) for session in history_data]
+                sessions.extend(practice_sessions)
+            except (FileNotFoundError, json.JSONDecodeError):
+                pass
+            
+            # Load mock interview sessions
+            try:
+                mock_sessions_file = os.path.join(self.data_dir, "mock_interview_sessions.json")
+                if os.path.exists(mock_sessions_file):
+                    with open(mock_sessions_file, 'r') as f:
+                        mock_data = json.load(f)
+                    
+                    # Convert mock interview sessions to SessionHistory format
+                    for mock_session in mock_data:
+                        if mock_session.get('session_completed', False):
+                            # Convert mock interview to SessionHistory format
+                            session_history = SessionHistory(
+                                session_id=mock_session['session_id'],
+                                user_id=mock_session.get('user_id', 'keith'),
+                                question_id=mock_session['session_id'],  # Use session_id as question_id for mock interviews
+                                question_prompt=f"Mock Interview: {mock_session['job_title']} at {mock_session['company']}",
+                                question_category="mock_interview",
+                                difficulty="intermediate",
+                                started_at=datetime.fromisoformat(mock_session['started_at']),
+                                completed_at=datetime.fromisoformat(mock_session['completed_at']) if mock_session.get('completed_at') else None,
+                                duration_minutes=mock_session.get('total_time_seconds', 0) // 60,
+                                attempts_count=len([q for q in mock_session.get('questions', []) if q.get('answered', False)]),
+                                best_score=mock_session.get('overall_score', 0.0),
+                                final_score=mock_session.get('overall_score', 0.0),
+                                improvement=0.0,  # Mock interviews don't have improvement tracking
+                                status="completed",
+                                user_answer=f"Completed mock interview with {len(mock_session.get('questions', []))} questions",
+                                ai_feedback_summary=mock_session.get('feedback_summary', ''),
+                                time_per_attempt_avg=mock_session.get('total_time_seconds', 0) // max(len(mock_session.get('questions', [])), 1),
+                                retry_count=0,
+                                key_improvements=mock_session.get('improvement_areas', [])
+                            )
+                            sessions.append(session_history)
+            except (FileNotFoundError, json.JSONDecodeError):
+                pass
+            
+            # Sort all sessions by date and return limited results
             sessions.sort(key=lambda x: x.started_at, reverse=True)
-            
             return sessions[:limit]
-        except (FileNotFoundError, json.JSONDecodeError):
-            return []
+            
         except Exception as e:
             print(f"Error loading session history: {e}")
             return []
