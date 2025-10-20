@@ -140,7 +140,7 @@ export const mockRecommendations: JobRecommendation[] = [
     jobId: "1",
     title: "Senior Frontend Engineer",
     company: "TechCorp",
-    location: "San Francisco, CA (Remote)",
+    location: "Kuala Lumpur, Malaysia (Remote)",
     matchPercentage: 92,
     matchingSkills: ["React", "TypeScript", "Node.js", "SQL"],
     missingSkills: [
@@ -182,7 +182,7 @@ export const mockRecommendations: JobRecommendation[] = [
     jobId: "4",
     title: "Full Stack Developer",
     company: "InnovateLabs",
-    location: "New York, NY (Hybrid)",
+    location: "Johor Bahru, Malaysia (Hybrid)",
     matchPercentage: 85,
     matchingSkills: ["React", "TypeScript", "Node.js"],
     missingSkills: [
@@ -217,7 +217,7 @@ export const mockRecommendations: JobRecommendation[] = [
     jobId: "6",
     title: "React Developer",
     company: "WebSolutions",
-    location: "Austin, TX (Remote)",
+    location: "Kelantan, Malaysia (Remote)",
     matchPercentage: 94,
     matchingSkills: ["React", "TypeScript", "SQL"],
     missingSkills: [

@@ -1462,11 +1462,1221 @@
     "session_completed": true,
     "feedback_summary": "Needs significant improvement. Keith should focus on using his hackathon achievements and technical skills more effectively.",
     "question_scores": [
-      1,
-      1,
-      1,
-      1,
-      1
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "strengths": [
+      "Attempted to answer the question"
+    ],
+    "improvement_areas": [
+      "Add more detail",
+      "Use specific examples",
+      "Improve structure"
+    ]
+  },
+  {
+    "session_id": "f261d7f9-a453-4654-b42b-952b8eef2353",
+    "user_id": "keith",
+    "job_title": "Full Stack Developer",
+    "company": "InnovateLabs",
+    "started_at": "2025-10-20 09:17:12.273474",
+    "completed_at": null,
+    "total_time_seconds": 0,
+    "questions": [
+      {
+        "id": "ef1231d7-d63f-4feb-95fd-ae80741de8dd",
+        "text": "Tell me about yourself and why you're interested in this role.",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "23d8223a-8f77-47cc-9c6b-01780282a41a",
+        "text": "Describe a time when you faced a significant challenge in a project. How did you overcome it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "9deb7838-a7d1-4a52-9ee1-cceac64e1b74",
+        "text": "Tell me about a time when you had to work with a difficult team member. How did you handle it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "a5328d7e-b068-4957-bc04-446ca33b855e",
+        "text": "Can you walk me through a complex technical project you've worked on?",
+        "type": "technical",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "5cd5095b-ccf2-40b2-99e9-0b8c1f763898",
+        "text": "How do you stay updated with new technologies and industry trends?",
+        "type": "situational",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      }
+    ],
+    "overall_score": 0.0,
+    "session_completed": false,
+    "feedback_summary": null,
+    "question_scores": [],
+    "strengths": [],
+    "improvement_areas": []
+  },
+  {
+    "session_id": "8241c565-989e-4a41-9494-1ad50cdc5cbc",
+    "user_id": "keith",
+    "job_title": "Full Stack Developer",
+    "company": "InnovateLabs",
+    "started_at": "2025-10-20 09:17:12.339647",
+    "completed_at": "2025-10-20 09:17:21.931988",
+    "total_time_seconds": 600,
+    "questions": [
+      {
+        "id": "944b8044-b7b5-4c88-8122-1b37716542cf",
+        "text": "Tell me about yourself and why you're interested in this role.",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": "c",
+        "feedback": {
+          "attempt_id": "87faf3e3-7965-424b-835d-ca10de0a04cd",
+          "overall_score": 1,
+          "overall_level": "needs_improvement",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 09:17:21.924101",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      },
+      {
+        "id": "96bb3a3a-b863-4cc2-840a-8ae0979126f1",
+        "text": "Describe a time when you faced a significant challenge in a project. How did you overcome it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": "c",
+        "feedback": {
+          "attempt_id": "dec7a495-a4f0-4a9d-a786-ac87af38d6c5",
+          "overall_score": 1,
+          "overall_level": "needs_improvement",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 09:17:21.925756",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      },
+      {
+        "id": "ed9f1cf4-d698-4a72-8b2d-d6fd3ab8b853",
+        "text": "Tell me about a time when you had to work with a difficult team member. How did you handle it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": "c",
+        "feedback": {
+          "attempt_id": "ee402189-19b4-477e-bd70-12241a996b8d",
+          "overall_score": 1,
+          "overall_level": "needs_improvement",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 09:17:21.928863",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      },
+      {
+        "id": "4e4f4059-8bf7-466c-a956-a4e8874502a3",
+        "text": "Can you walk me through a complex technical project you've worked on?",
+        "type": "technical",
+        "question_id": null,
+        "user_answer": "c",
+        "feedback": {
+          "attempt_id": "e28af05a-f0c0-4e59-b70f-1e9d86cec67b",
+          "overall_score": 1,
+          "overall_level": "needs_improvement",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 09:17:21.931021",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      },
+      {
+        "id": "f7b4cd29-6395-4557-8f2d-580115e6883a",
+        "text": "How do you stay updated with new technologies and industry trends?",
+        "type": "situational",
+        "question_id": null,
+        "user_answer": "c",
+        "feedback": {
+          "attempt_id": "f1035969-4e79-4952-988e-f52b139c9dd0",
+          "overall_score": 1,
+          "overall_level": "needs_improvement",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 1,
+            "score_level": "needs_improvement",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 09:17:21.931765",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      }
+    ],
+    "overall_score": 1.0,
+    "session_completed": true,
+    "feedback_summary": "Needs significant improvement. Keith should focus on using his hackathon achievements and technical skills more effectively.",
+    "question_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "strengths": [
+      "Attempted to answer the question"
+    ],
+    "improvement_areas": [
+      "Add more detail",
+      "Use specific examples",
+      "Improve structure"
+    ]
+  },
+  {
+    "session_id": "b0a6aa11-aea5-415f-9e85-b4d8eee2c9fd",
+    "user_id": "keith",
+    "job_title": "Full Stack Developer",
+    "company": "InnovateLabs",
+    "started_at": "2025-10-20 10:56:16.453755",
+    "completed_at": null,
+    "total_time_seconds": 0,
+    "questions": [
+      {
+        "id": "a95af394-8f22-4fbc-9208-ed709b03558d",
+        "text": "Tell me about yourself and why you're interested in this role.",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "edd585ee-5c77-4360-a580-21fa76c2fdae",
+        "text": "Describe a time when you faced a significant challenge in a project. How did you overcome it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "57c56c1d-01da-4219-b4fb-f0925e8e4e48",
+        "text": "Tell me about a time when you had to work with a difficult team member. How did you handle it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "a8811dd7-293e-44a1-882c-367b14a4692a",
+        "text": "Can you walk me through a complex technical project you've worked on?",
+        "type": "technical",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "7b9d0083-d7f5-4bc5-85b4-90446c592e7f",
+        "text": "How do you stay updated with new technologies and industry trends?",
+        "type": "situational",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      }
+    ],
+    "overall_score": 0.0,
+    "session_completed": false,
+    "feedback_summary": null,
+    "question_scores": [],
+    "strengths": [],
+    "improvement_areas": []
+  },
+  {
+    "session_id": "785a5a7d-0a3d-48db-a650-a4da1fd9bb49",
+    "user_id": "keith",
+    "job_title": "Full Stack Developer",
+    "company": "InnovateLabs",
+    "started_at": "2025-10-20 10:56:16.498993",
+    "completed_at": null,
+    "total_time_seconds": 0,
+    "questions": [
+      {
+        "id": "9e00914b-2362-44b0-b171-5a45a2390c2c",
+        "text": "Tell me about yourself and why you're interested in this role.",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "1dc08b79-1f55-4677-bbfe-8a67912ce278",
+        "text": "Describe a time when you faced a significant challenge in a project. How did you overcome it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "23324247-8027-4f27-acd7-0ef5fedc7264",
+        "text": "Tell me about a time when you had to work with a difficult team member. How did you handle it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "df98e650-f250-4be3-b326-7f6bf2ddba49",
+        "text": "Can you walk me through a complex technical project you've worked on?",
+        "type": "technical",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "3d3033fe-b529-430a-836a-9f609073ee28",
+        "text": "How do you stay updated with new technologies and industry trends?",
+        "type": "situational",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      }
+    ],
+    "overall_score": 0.0,
+    "session_completed": false,
+    "feedback_summary": null,
+    "question_scores": [],
+    "strengths": [],
+    "improvement_areas": []
+  },
+  {
+    "session_id": "0f668e5a-5617-44ef-8837-9dcaab60b9f7",
+    "user_id": "keith",
+    "job_title": "Full Stack Developer",
+    "company": "InnovateLabs",
+    "started_at": "2025-10-20 10:58:33.105982",
+    "completed_at": null,
+    "total_time_seconds": 0,
+    "questions": [
+      {
+        "id": "90a62f23-5412-40f8-99b2-d7bae24b99de",
+        "text": "Tell me about yourself and why you're interested in this role.",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "20206bff-91fe-4c1f-b13c-62d90bc8a912",
+        "text": "Describe a time when you faced a significant challenge in a project. How did you overcome it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "66114cff-dfc9-4c83-9478-225a21889102",
+        "text": "Tell me about a time when you had to work with a difficult team member. How did you handle it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "a240b6c3-2f50-4681-a4af-4a98759ac37b",
+        "text": "Can you walk me through a complex technical project you've worked on?",
+        "type": "technical",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "f321629e-befa-4dba-b380-016f5908ab9e",
+        "text": "How do you stay updated with new technologies and industry trends?",
+        "type": "situational",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      }
+    ],
+    "overall_score": 0.0,
+    "session_completed": false,
+    "feedback_summary": null,
+    "question_scores": [],
+    "strengths": [],
+    "improvement_areas": []
+  },
+  {
+    "session_id": "bf76ed74-f7e5-4334-974a-86cef4973585",
+    "user_id": "keith",
+    "job_title": "Full Stack Developer",
+    "company": "InnovateLabs",
+    "started_at": "2025-10-20 10:58:33.157322",
+    "completed_at": null,
+    "total_time_seconds": 0,
+    "questions": [
+      {
+        "id": "a5af004d-b271-486e-be0f-1819cf31e3b1",
+        "text": "Tell me about yourself and why you're interested in this role.",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "ed8ec56c-1c51-4425-8dc9-d8226af76bc2",
+        "text": "Describe a time when you faced a significant challenge in a project. How did you overcome it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "261aa41f-2d61-4988-a690-2e6e1416bb5a",
+        "text": "Tell me about a time when you had to work with a difficult team member. How did you handle it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "28db937c-23d9-4bcf-938e-4ab6bf351106",
+        "text": "Can you walk me through a complex technical project you've worked on?",
+        "type": "technical",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "b4e079c2-5239-4b99-8ed0-0a5a08772c95",
+        "text": "How do you stay updated with new technologies and industry trends?",
+        "type": "situational",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      }
+    ],
+    "overall_score": 0.0,
+    "session_completed": false,
+    "feedback_summary": null,
+    "question_scores": [],
+    "strengths": [],
+    "improvement_areas": []
+  },
+  {
+    "session_id": "8c12cfcb-5ed9-4af2-85cc-4b6375b6f6f8",
+    "user_id": "keith",
+    "job_title": "Senior Frontend Engineer",
+    "company": "TechCorp",
+    "started_at": "2025-10-20 10:59:20.108046",
+    "completed_at": null,
+    "total_time_seconds": 0,
+    "questions": [
+      {
+        "id": "21ea755f-3bf5-4932-8334-3c2a5467ede8",
+        "text": "Tell me about yourself and why you're interested in this role.",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "31068130-9186-4d50-a32b-bf4b77f0fa88",
+        "text": "Describe a time when you faced a significant challenge in a project. How did you overcome it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "4a349c55-e534-4f69-a465-74e9275706f3",
+        "text": "Tell me about a time when you had to work with a difficult team member. How did you handle it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "a8b20d70-d2c7-40f7-b437-c73b5b9864a1",
+        "text": "Can you walk me through a complex technical project you've worked on?",
+        "type": "technical",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      },
+      {
+        "id": "3d46d550-4350-4aec-9fa6-205c78a7d3bf",
+        "text": "How do you stay updated with new technologies and industry trends?",
+        "type": "situational",
+        "question_id": null,
+        "user_answer": null,
+        "feedback": null,
+        "answered": false,
+        "attempt_number": 1
+      }
+    ],
+    "overall_score": 0.0,
+    "session_completed": false,
+    "feedback_summary": null,
+    "question_scores": [],
+    "strengths": [],
+    "improvement_areas": []
+  },
+  {
+    "session_id": "923a01fc-1fe7-4f8b-b10f-fdf405548575",
+    "user_id": "keith",
+    "job_title": "Senior Frontend Engineer",
+    "company": "TechCorp",
+    "started_at": "2025-10-20 10:59:20.161357",
+    "completed_at": "2025-10-20 11:00:07.843223",
+    "total_time_seconds": 600,
+    "questions": [
+      {
+        "id": "a6f75996-567f-4ba0-947f-dc52ef1505d6",
+        "text": "Tell me about yourself and why you're interested in this role.",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": "This is an important question that touches on several key areas. In my experience, I've found that the most effective approach is to combine technical expertise with strong communication skills. For instance, when I was faced with a similar challenge, I took the time to understand the context fully, consulted with relevant stakeholders, and then developed a comprehensive solution. The process taught me the importance of adaptability and continuous learning in this field.",
+        "feedback": {
+          "attempt_id": "7db1d1ea-f07a-4820-95ec-ef4444154547",
+          "overall_score": 3,
+          "overall_level": "average",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 11:00:07.837533",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      },
+      {
+        "id": "2f46e5fe-9d4e-435d-9062-c8632e7d0d16",
+        "text": "Describe a time when you faced a significant challenge in a project. How did you overcome it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": "This is an important question that touches on several key areas. In my experience, I've found that the most effective approach is to combine technical expertise with strong communication skills. For instance, when I was faced with a similar challenge, I took the time to understand the context fully, consulted with relevant stakeholders, and then developed a comprehensive solution. The process taught me the importance of adaptability and continuous learning in this field.",
+        "feedback": {
+          "attempt_id": "5745970f-3e03-4c93-aa8f-ed5aca014a6e",
+          "overall_score": 3,
+          "overall_level": "average",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 11:00:07.838927",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      },
+      {
+        "id": "1047eaf6-2371-4f38-905a-c7a6ce6e8bfa",
+        "text": "Tell me about a time when you had to work with a difficult team member. How did you handle it?",
+        "type": "behavioral",
+        "question_id": null,
+        "user_answer": "This is an important question that touches on several key areas. In my experience, I've found that the most effective approach is to combine technical expertise with strong communication skills. For instance, when I was faced with a similar challenge, I took the time to understand the context fully, consulted with relevant stakeholders, and then developed a comprehensive solution. The process taught me the importance of adaptability and continuous learning in this field.",
+        "feedback": {
+          "attempt_id": "00a606ba-3982-45a3-aa25-e61ad700e3f6",
+          "overall_score": 3,
+          "overall_level": "average",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 11:00:07.840285",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      },
+      {
+        "id": "c0349f64-6a91-493b-8fb8-3af3ab39bfdd",
+        "text": "Can you walk me through a complex technical project you've worked on?",
+        "type": "technical",
+        "question_id": null,
+        "user_answer": "This is an important question that touches on several key areas. In my experience, I've found that the most effective approach is to combine technical expertise with strong communication skills. For instance, when I was faced with a similar challenge, I took the time to understand the context fully, consulted with relevant stakeholders, and then developed a comprehensive solution. The process taught me the importance of adaptability and continuous learning in this field.",
+        "feedback": {
+          "attempt_id": "acfbcb37-7c93-42cc-8ac0-d547cbf71873",
+          "overall_score": 3,
+          "overall_level": "average",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 11:00:07.841505",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      },
+      {
+        "id": "9398975c-21b4-4dab-8005-cda2c37f721a",
+        "text": "How do you stay updated with new technologies and industry trends?",
+        "type": "situational",
+        "question_id": null,
+        "user_answer": "This is an important question that touches on several key areas. In my experience, I've found that the most effective approach is to combine technical expertise with strong communication skills. For instance, when I was faced with a similar challenge, I took the time to understand the context fully, consulted with relevant stakeholders, and then developed a comprehensive solution. The process taught me the importance of adaptability and continuous learning in this field.",
+        "feedback": {
+          "attempt_id": "c179a1de-876c-4cc4-a4c5-ffae41dad279",
+          "overall_score": 3,
+          "overall_level": "average",
+          "technical_accuracy": {
+            "category": "technical_accuracy",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Consider providing more technical depth",
+            "suggestions": [
+              "Reference your hackathon technical projects",
+              "Explain specific technologies used"
+            ]
+          },
+          "structure_clarity": {
+            "category": "structure_clarity",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Work on organizing your thoughts",
+            "suggestions": [
+              "Use the STAR method",
+              "Structure with clear beginning, middle, and end"
+            ]
+          },
+          "completeness": {
+            "category": "completeness",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Provide more comprehensive answers",
+            "suggestions": [
+              "Include specific examples",
+              "Add quantifiable results"
+            ]
+          },
+          "communication": {
+            "category": "communication",
+            "score": 3,
+            "score_level": "average",
+            "feedback_text": "Improve communication clarity",
+            "suggestions": [
+              "Practice explaining technical concepts clearly",
+              "Use concrete examples"
+            ]
+          },
+          "strengths": [
+            "Attempted to answer the question"
+          ],
+          "missing_key_points": [
+            "Specific examples",
+            "Quantifiable results"
+          ],
+          "improvement_priorities": [
+            "Add more detail",
+            "Use specific examples",
+            "Improve structure"
+          ],
+          "overall_assessment": "Basic attempt - needs significant improvement",
+          "recommended_next_steps": [
+            "Practice with STAR method",
+            "Prepare specific examples",
+            "Work on technical depth"
+          ],
+          "generated_at": "2025-10-20 11:00:07.842913",
+          "ai_model_version": "gpt-4",
+          "processing_time_ms": null
+        },
+        "answered": true,
+        "attempt_number": 1
+      }
+    ],
+    "overall_score": 3.0,
+    "session_completed": true,
+    "feedback_summary": "Average performance. Keith needs to better structure his answers and draw from his extensive hackathon experience.",
+    "question_scores": [
+      3,
+      3,
+      3,
+      3,
+      3
     ],
     "strengths": [
       "Attempted to answer the question"

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Navigation } from "@/components/navigation"
-import { InterviewSimulator } from "@/components/interview-simulator"
+import { NewInterviewSimulator } from "@/components/new-interview-simulator"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -15,7 +15,7 @@ export default function NewInterviewPage() {
 
   if (interviewStarted && selectedJob) {
     const job = mockRecommendations.find((j) => j.jobId === selectedJob)
-    return <InterviewSimulator job={job!} onExit={() => setInterviewStarted(false)} />
+    return <NewInterviewSimulator job={job!} onExit={() => setInterviewStarted(false)} />
   }
 
   return (
