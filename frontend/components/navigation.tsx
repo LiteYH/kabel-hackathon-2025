@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Briefcase, Target, Video, Users, TrendingUp, User, Settings, LogOut } from "lucide-react"
+import { Briefcase, Target, Video, Users, TrendingUp, User, Settings, LogOut, ShieldCheck, Sparkles } from "lucide-react"
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: TrendingUp },
@@ -21,6 +21,8 @@ const navItems = [
   { href: "/interview-prep", label: "Interview Prep", icon: Briefcase },
   { href: "/showcase", label: "Showcase Me", icon: Video },
   { href: "/mentors", label: "Find Mentors", icon: Users },
+  { href: "/cert-validation", label: "Cert Validation", icon: ShieldCheck },
+  { href: "/role-match", label: "Role Match", icon: Sparkles },
 ]
 
 export function Navigation() {
