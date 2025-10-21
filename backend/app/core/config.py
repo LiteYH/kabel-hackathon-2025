@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     environment: Literal["development", "staging", "production"] = Field(
         default="development", description="Current deployment environment"
     )
+    google_gemini_api_key: str = Field(default="", description="Google Gemini API Key")
 
     class Config:
         env_file = ".env"

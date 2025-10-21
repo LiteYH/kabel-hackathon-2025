@@ -13,10 +13,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Briefcase, Target, Video, Users, TrendingUp, User, Settings, LogOut } from "lucide-react"
+import { Briefcase, Target, Video, Users, TrendingUp, User, Settings, LogOut, FileUser } from "lucide-react"
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: TrendingUp },
+  { href: "/profile", label: "Profile & Resume", icon: FileUser },
   { href: "/recommendations", label: "Recommendations", icon: Target },
   { href: "/interview-prep", label: "Interview Prep", icon: Briefcase },
   { href: "/showcase", label: "Showcase Me", icon: Video },
