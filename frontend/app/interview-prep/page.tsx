@@ -212,41 +212,46 @@ export default function InterviewPrepPage() {
           ) : (
             <div className="space-y-4">
               {recentSessions.map((session) => (
-                <Card key={session.session_id}>
-                  <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
-                        <CardTitle className="text-lg line-clamp-2">
-                          {session.question_prompt}
-                        </CardTitle>
-                        <CardDescription className="flex items-center gap-2 mt-1">
-                          <Badge variant="outline" className="text-xs">
-                            {historyUtils.getCategoryDisplayName(session.question_category)}
+                <Link 
+                  key={session.session_id} 
+                  href={`/interview-prep/session/${session.session_id}`}
+                  className="block transition-all hover:scale-[1.01]"
+                >
+                  <Card className="cursor-pointer hover:shadow-md transition-shadow">
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <CardTitle className="text-lg line-clamp-2">
+                            {session.question_prompt}
+                          </CardTitle>
+                          <CardDescription className="flex items-center gap-2 mt-1">
+                            <Badge variant="outline" className="text-xs">
+                              {historyUtils.getCategoryDisplayName(session.question_category)}
+                            </Badge>
+                            <Badge variant="outline" className="text-xs">
+                              {session.difficulty}
+                            </Badge>
+                            <span className="text-xs">
+                              {historyUtils.formatRelativeTime(session.started_at)} • {session.duration_minutes} min
+                            </span>
+                          </CardDescription>
+                        </div>
+                        <div className="flex flex-col items-end gap-2">
+                          <Badge 
+                            variant="secondary" 
+                            className={`shrink-0 ${historyUtils.getScoreColor(session.final_score)}`}
+                          >
+                            <Award className="mr-1 h-3 w-3" />
+                            {session.final_score}/5
                           </Badge>
-                          <Badge variant="outline" className="text-xs">
-                            {session.difficulty}
-                          </Badge>
-                          <span className="text-xs">
-                            {historyUtils.formatRelativeTime(session.started_at)} • {session.duration_minutes} min
-                          </span>
-                        </CardDescription>
+                          {session.improvement !== 0 && (
+                            <div className={`text-xs ${historyUtils.getImprovementIndicator(session.improvement).color}`}>
+                              {historyUtils.getImprovementIndicator(session.improvement).icon} {historyUtils.getImprovementIndicator(session.improvement).text}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      <div className="flex flex-col items-end gap-2">
-                        <Badge 
-                          variant="secondary" 
-                          className={`shrink-0 ${historyUtils.getScoreColor(session.final_score)}`}
-                        >
-                          <Award className="mr-1 h-3 w-3" />
-                          {session.final_score}/5
-                        </Badge>
-                        {session.improvement !== 0 && (
-                          <div className={`text-xs ${historyUtils.getImprovementIndicator(session.improvement).color}`}>
-                            {historyUtils.getImprovementIndicator(session.improvement).icon} {historyUtils.getImprovementIndicator(session.improvement).text}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </CardHeader>
+                    </CardHeader>
                   <CardContent className="space-y-4">
                     <div>
                       <div className="mb-2 flex items-center justify-between text-sm">
@@ -298,14 +303,13 @@ export default function InterviewPrepPage() {
                           Practice Again
                         </Button>
                       </Link>
-                      <Link href={`/interview-prep/session/${session.session_id}`}>
-                        <Button variant="outline" className="flex-1">
-                          View Details
-                        </Button>
-                      </Link>
+                      <Badge variant="outline" className="flex-1 justify-center py-2">
+                        Click card to view details
+                      </Badge>
                     </div>
                   </CardContent>
                 </Card>
+                </Link>
               ))}
             </div>
           )}

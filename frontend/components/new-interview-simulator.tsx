@@ -247,22 +247,9 @@ export function NewInterviewSimulator({ job, onExit }: InterviewSimulatorProps) 
       return
     }
 
-    // Start fake audio-to-text
-    setIsAudioToTextActive(true)
-    
-    // Simulate listening for 3 seconds
-    setTimeout(() => {
-      // Generate a fake transcribed response based on the question
-      const fakeResponses = [
-        "This is a great question. Let me think about my experience with this topic. I have worked on several projects where I had to demonstrate this skill. For example, in my previous role, I was responsible for implementing a solution that required deep understanding of this concept. I approached it by first analyzing the requirements, then breaking down the problem into smaller components, and finally implementing a robust solution that met all the criteria. The key was to maintain clear communication with stakeholders throughout the process and ensure that the final deliverable exceeded expectations.",
-        "I appreciate you asking about this. Based on my experience, I believe this is a critical aspect of the role. Let me share a specific example from my background. I was working on a project where I needed to demonstrate this competency. My approach was systematic - I started by gathering requirements, then created a detailed plan, and executed it with regular check-ins. The outcome was successful and I learned valuable lessons about collaboration and technical implementation that I still apply today.",
-        "This is an important question that touches on several key areas. In my experience, I've found that the most effective approach is to combine technical expertise with strong communication skills. For instance, when I was faced with a similar challenge, I took the time to understand the context fully, consulted with relevant stakeholders, and then developed a comprehensive solution. The process taught me the importance of adaptability and continuous learning in this field."
-      ]
-      
-      const randomResponse = fakeResponses[Math.floor(Math.random() * fakeResponses.length)]
-      setCurrentAnswer(randomResponse)
-      setIsAudioToTextActive(false)
-    }, 3000)
+    // TODO: Implement real speech-to-text functionality
+    // For now, show a message that this feature is not yet implemented
+    alert("Speech-to-text functionality is not yet implemented. Please type your answer manually.")
   }
 
   const getScoreColor = (score: number): string => {
@@ -462,8 +449,9 @@ export function NewInterviewSimulator({ job, onExit }: InterviewSimulatorProps) 
                       </div>
                     </div>
                     
-                    <div className="text-sm text-muted-foreground">
-                      <strong>Assessment:</strong> {question.feedback.overall_assessment}
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="font-semibold text-blue-900 mb-2">🤖 AI Performance Summary:</h5>
+                      <p className="text-sm text-blue-800">{question.feedback.overall_assessment}</p>
                     </div>
                     
                     <div className="grid md:grid-cols-2 gap-4">

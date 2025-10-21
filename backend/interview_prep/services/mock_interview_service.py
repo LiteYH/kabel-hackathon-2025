@@ -69,13 +69,13 @@ class MockInterviewService:
             try:
                 self.keith_profile = KeithProfileService()
                 self.feedback_service = FeedbackService()
-                print("✅ AI services initialized successfully")
+                print("AI services initialized successfully")
             except Exception as e:
-                print(f"⚠️ Warning: AI services failed to initialize: {e}")
+                print(f"Warning: AI services failed to initialize: {e}")
                 self.keith_profile = None
                 self.feedback_service = None
         else:
-            print("⚠️ AI services not available - using fallback mode")
+            print("AI services not available - using fallback mode")
             self.keith_profile = None
             self.feedback_service = None
             
@@ -291,6 +291,7 @@ class MockInterviewService:
                             # Create answer attempt
                             attempt = AnswerAttempt(
                                 id=str(uuid.uuid4()),
+                                question_id=question.id,
                                 user_answer=question.user_answer,
                                 time_taken_seconds=120,
                                 submitted_at=datetime.now()
@@ -298,16 +299,21 @@ class MockInterviewService:
                             
                             # Try to generate AI feedback
                             question.feedback = await self._generate_keith_feedback(mock_question, attempt, question.type)
-                            print(f"✅ AI Feedback generated - Score: {question.feedback.overall_score}/5")
+                            print(f"AI Feedback generated - Score: {question.feedback.overall_score}/5")
+                            print(f"AI Assessment: {question.feedback.overall_assessment[:100]}...")
+                            print(f"Strengths count: {len(question.feedback.strengths)}")
+                            print(f"Improvements count: {len(question.feedback.improvement_priorities)}")
                             
                         except Exception as ai_error:
-                            print(f"⚠️ AI feedback failed, using fallback: {ai_error}")
-                            question.feedback = self._create_fallback_feedback(question.user_answer)
-                            print(f"✅ Fallback feedback generated - Score: {question.feedback.overall_score}/5")
+                            print(f"CRITICAL: AI feedback failed: {ai_error}")
+                            print(f"Error type: {type(ai_error)}")
+                            import traceback
+                            traceback.print_exc()
+                            # DO NOT USE FALLBACK - SHOW THE ERROR
+                            raise Exception(f"AI feedback is required but failed: {ai_error}")
                     else:
-                        # Use fallback feedback when AI services are not available
-                        question.feedback = self._create_fallback_feedback(question.user_answer or "No answer provided")
-                        print(f"✅ Fallback feedback generated - Score: {question.feedback.overall_score}/5")
+                        # AI services not available
+                        raise Exception("AI services are required but not available")
                     
                     all_feedback.append(question.feedback)
                     total_score += question.feedback.overall_score
@@ -358,32 +364,15 @@ class MockInterviewService:
         # Get Keith-specific context for this question
         keith_context = self.keith_profile.get_keith_context_for_question(question_type, question.prompt)
         
-        # Create enhanced prompt with Keith's profile
-        enhanced_prompt = f"""
-        You are an expert technical interviewer evaluating Keith's answer. Keith is a hackathon-heavy CS student with the following profile:
-
-        {self.keith_profile.get_profile_summary()}
-        
-        Keith Context for this question type:
-        {keith_context}
-        
-        Question: {question.prompt}
-        Answer: {attempt.user_answer}
-        
-        CRITICAL: Evaluate Keith's answer based on:
-        1. How well he uses his hackathon experience and technical skills
-        2. Whether he demonstrates the leadership and problem-solving skills from his profile
-        3. How he could better leverage his specific achievements (HMM trading, zkLogin, healthcare automation)
-        4. The quality and structure of his response
-        
-        Provide scores 0-5 for each dimension and specific feedback on how Keith can improve by drawing from his actual experiences.
-        """
-        
-        # Use the feedback service with enhanced context
+        # Use the feedback service with proper question and attempt
         try:
+            print(f"Generating Keith-specific feedback for: {question.prompt[:100]}...")
+            print(f"Keith context: {keith_context[:100]}...")
+            
+            # Call the feedback service properly - it already has enhanced Keith-aware prompts
             return await self.feedback_service._generate_ai_feedback(question, attempt)
         except Exception as e:
-            print(f"⚠️ AI feedback service failed: {e}")
+            print(f"AI feedback service failed: {e}")
             # Fallback to basic feedback generation
             raise e
     

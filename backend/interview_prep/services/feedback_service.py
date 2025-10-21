@@ -31,31 +31,25 @@ class FeedbackService:
         
         # Initialize LangChain ChatGemini - REQUIRED for real feedback
         try:
-            print(f"🔑 API Key loaded: {settings.google_api_key[:10]}..." if settings.google_api_key else "🔑 No API key found")
+            print(f"API Key loaded: {settings.google_api_key[:10]}..." if settings.google_api_key else "No API key found")
             
             # Test API key validity
             if not settings.google_api_key or settings.google_api_key == "your_google_gemini_api_key_here":
-                print("⚠️  WARNING: Google Gemini API key not configured!")
-                print("📝 To enable real AI feedback:")
-                print("   1. Get your API key from: https://makersuite.google.com/app/apikey")
-                print("   2. Create a .env file in the backend directory")
-                print("   3. Add: GOOGLE_API_KEY=your_actual_api_key_here")
-                print("   4. Restart the backend server")
                 raise ValueError("Google Gemini API key is required but not provided")
             
             # Initialize Gemini with correct model name
             self.llm = ChatGoogleGenerativeAI(
-                model="gemini-1.5-flash",  # Updated to supported model
-                temperature=0.2,
+                model="gemini-2.5-flash",  # Updated to latest supported model
+                temperature=0.1,
                 google_api_key=settings.google_api_key
             )
             
             self.use_ai = True
-            print("✅ Google Gemini AI (gemini-1.5-flash) successfully enabled for feedback")
+            print("Google Gemini AI (gemini-2.5-flash) successfully enabled for feedback")
             
         except Exception as e:
-            print(f"❌ CRITICAL: Google Gemini AI initialization failed: {str(e)}")
-            print("🚫 Mock feedback disabled - system requires real AI")
+            print(f"CRITICAL: Google Gemini AI initialization failed: {str(e)}")
+            print("Mock feedback disabled - system requires real AI")
             self.llm = None
             self.use_ai = False
             # Don't raise here, but we'll fail when trying to use AI
@@ -85,10 +79,10 @@ class FeedbackService:
             
             # Generate AI feedback - REQUIRE real AI
             if self.use_ai:
-                print("🤖 Using real Gemini AI for feedback generation...")
+                print("Using real Gemini AI for feedback generation...")
                 feedback = await self._generate_ai_feedback(question, attempt)
             else:
-                print("❌ ERROR: AI feedback required but not available")
+                print("ERROR: AI feedback required but not available")
                 return FeedbackResponse(
                     success=False,
                     attempt_id="",
@@ -219,7 +213,7 @@ Please provide a helpful hint that guides the candidate toward improvement witho
         """Generate feedback using LangChain and OpenAI"""
         
         # Create the feedback prompt
-        system_template = """You are an expert technical interviewer providing detailed feedback on interview answers.
+        system_template = """You are an expert technical interviewer and senior software engineer providing detailed, strict feedback on interview answers.
 
 Question Context:
 - CS Field: {cs_field}
@@ -227,55 +221,72 @@ Question Context:
 - Question Type: {question_type}
 - Expected Key Points: {expected_points}
 
-CRITICAL: You must evaluate the answer across 4 dimensions with scores 0-5 (NOT 0-10):
-1. Technical Accuracy (0-5): Correctness of technical content
-2. Structure & Clarity (0-5): Organization and communication clarity  
-3. Completeness (0-5): Coverage of key points and depth
-4. Communication (0-5): Professional communication style
+CRITICAL SCORING INSTRUCTIONS (0-5 scale) - BE EXTREMELY STRICT:
+1. Technical Accuracy (0-5): Correctness of technical content and concepts
+2. Structure & Clarity (0-5): Organization, flow, and communication clarity  
+3. Completeness (0-5): Coverage of key points, depth, and thoroughness
+4. Communication (0-5): Professional communication style and articulation
 
-SCORING GUIDELINES (0-5 scale):
-- 0: No answer or completely wrong/nonsensical
-- 1: Major errors, poor understanding, gibberish-like responses
-- 2: Some understanding but significant gaps and errors
-- 3: Average answer, covers basics but lacks depth
-- 4: Good answer with minor issues, demonstrates solid understanding
-- 5: Excellent, comprehensive, industry-ready answer
+STRICT SCORING CRITERIA (0-5 scale):
+- 0: No answer, nonsensical (like "a", "ca", random characters), or completely wrong
+- 1: Minimal/barely coherent response, major fundamental errors, shows no real understanding
+- 2: Basic attempt but significant gaps, partial understanding, multiple errors
+- 3: Average industry response, covers some basics but lacks depth or has minor errors
+- 4: Good response with solid understanding, minor gaps, demonstrates competence
+- 5: Exceptional, comprehensive, demonstrates expert-level understanding
+
+ANALYSIS REQUIREMENTS:
+1. ANSWER LENGTH ANALYSIS: Short answers (under 50 words) should typically score 0-2 unless exceptionally brilliant
+2. CONTENT QUALITY: Evaluate actual technical understanding, not just length
+3. SPECIFICITY: Generic responses without specific examples should score lower
+4. ACCURACY: Technical errors significantly impact scores
+5. RELEVANCE: Off-topic or vague responses score lower
 
 For each dimension, provide:
-- Numerical score (0-5) - BE STRICT AND REALISTIC
-- Specific feedback text
-- 2-3 improvement suggestions
+- Numerical score (0-5) - BE RUTHLESSLY HONEST
+- Detailed feedback text explaining WHY this score was given
+- 2-3 specific, actionable improvement suggestions
 
 Also provide:
-- Overall assessment narrative
-- Top 3 strengths
-- Missing key points
-- Top 3 improvement priorities
-- Recommended next steps
+- Overall performance assessment with specific observations
+- Top 3 strengths (if any exist)
+- Critical missing elements
+- Top 3 improvement priorities with specific actions
+- Next steps for skill development
 
-Be constructive, specific, and actionable in your feedback. For obviously poor answers like "aaaa" or random text, give 0-1 scores."""
+REMEMBER: Be professional but honest. Low-quality answers deserve low scores. Don't inflate scores out of kindness."""
 
         human_template = """Interview Question: {question_prompt}
 
-Candidate's Answer: {user_answer}
+Candidate's Answer: "{user_answer}"
 
 Time Taken: {time_taken} minutes
+Answer Length: {answer_length} words
 
-🚨 CRITICAL SCORING REQUIREMENTS:
-- Use ONLY scores from 0-5 (NOT 0-10)
-- Be STRICT and REALISTIC in scoring
-- Don't be generous with scores - make candidates earn them
-- For gibberish/nonsense answers like "aaaa", give 0-1 scores across ALL dimensions
+🚨 CRITICAL ANALYSIS REQUIREMENTS:
+- ANSWER LENGTH: {answer_length} words (Short answers under 50 words typically score 0-2 unless brilliant)
+- CONTENT DEPTH: Analyze actual understanding vs. generic/vague responses
+- TECHNICAL ACCURACY: Check for factual errors and misconceptions
+- SPECIFICITY: Generic answers without examples score lower
+- RELEVANCE: Must directly address the question asked
 
-SCORING SCALE (0-5):
-- 0: No answer, complete nonsense, or totally wrong
-- 1: Barely coherent, major fundamental errors
-- 2: Poor but shows minimal understanding
-- 3: Average, meets basic requirements
-- 4: Good, solid understanding with minor gaps
-- 5: Excellent, comprehensive, industry-ready
+🚨 STRICT SCORING (0-5 scale):
+- 0: No real answer, nonsense like "a", "ca", random chars, or completely wrong
+- 1: Minimal effort, major errors, barely coherent, shows no understanding
+- 2: Basic attempt but significant gaps, partial understanding, multiple issues
+- 3: Average industry response, covers basics but lacks depth/examples
+- 4: Good response with solid understanding, minor gaps, demonstrates competence  
+- 5: Exceptional, comprehensive, expert-level with specific examples
 
-Please provide comprehensive feedback in JSON format with this EXACT structure:
+EXAMPLES OF POOR ANSWERS (0-1 scores):
+- Single letters: "a", "ca", "hello"
+- Generic phrases without substance
+- Completely off-topic responses
+- Technical answers with major factual errors
+
+Be RUTHLESSLY HONEST in scoring. Don't inflate scores out of kindness.
+
+Provide feedback in JSON format with this EXACT structure:
 {{
     "technical_accuracy": {{"score": X, "feedback_text": "...", "suggestions": ["...", "..."]}},
     "structure_clarity": {{"score": X, "feedback_text": "...", "suggestions": ["...", "..."]}},
@@ -300,6 +311,7 @@ IMPORTANT: All individual scores must be integers 0-5. The overall_score should 
         chat_prompt = ChatPromptTemplate.from_messages([system_message, human_message])
         
         # Generate the feedback
+        answer_word_count = len(attempt.user_answer.split())
         messages = chat_prompt.format_messages(
             cs_field=question.cs_field.value,
             difficulty=question.difficulty.value,
@@ -307,19 +319,20 @@ IMPORTANT: All individual scores must be integers 0-5. The overall_score should 
             expected_points=expected_points_text,
             question_prompt=question.prompt,
             user_answer=attempt.user_answer,
-            time_taken=attempt.time_taken_seconds // 60
+            time_taken=attempt.time_taken_seconds // 60,
+            answer_length=answer_word_count
         )
         
-        print(f"🤖 CALLING GEMINI AI with user answer: '{attempt.user_answer}'")
-        print(f"🎯 Expected answer length: {len(attempt.user_answer.split())} words")
-        print(f"🔍 AI Model being used: {self.llm.model_name if hasattr(self.llm, 'model_name') else 'gemini-1.5-flash'}")
+        print(f"CALLING GEMINI AI with user answer: '{attempt.user_answer}'")
+        print(f"Expected answer length: {len(attempt.user_answer.split())} words")
+        print(f"AI Model being used: {self.llm.model_name if hasattr(self.llm, 'model_name') else 'gemini-2.5-flash'}")
         
         response = await self.llm.agenerate([messages])
         ai_response = response.generations[0][0].text
         
-        print(f"✅ RAW AI RESPONSE RECEIVED:")
-        print(f"📝 Response length: {len(ai_response)} characters")
-        print(f"🎭 First 200 chars: {ai_response[:200]}...")
+        print(f"RAW AI RESPONSE RECEIVED:")
+        print(f"Response length: {len(ai_response)} characters")
+        print(f"First 200 chars: {ai_response[:200]}...")
         
         # Parse the AI response
         try:
@@ -332,12 +345,25 @@ IMPORTANT: All individual scores must be integers 0-5. The overall_score should 
             
             feedback_data = json.loads(clean_response)
             
-            print(f"🧠 AI FEEDBACK PARSED SUCCESSFULLY!")
-            print(f"📊 Technical Accuracy Score: {feedback_data.get('technical_accuracy', {}).get('score', 'N/A')}")
-            print(f"📊 Structure Clarity Score: {feedback_data.get('structure_clarity', {}).get('score', 'N/A')}")
-            print(f"📊 Completeness Score: {feedback_data.get('completeness', {}).get('score', 'N/A')}")
-            print(f"📊 Communication Score: {feedback_data.get('communication', {}).get('score', 'N/A')}")
-            print(f"🎯 Overall Score: {feedback_data.get('overall_score', 'N/A')}")
+            print(f"AI FEEDBACK PARSED SUCCESSFULLY!")
+            print(f"Technical Accuracy Score: {feedback_data.get('technical_accuracy', {}).get('score', 'N/A')}")
+            print(f"Structure Clarity Score: {feedback_data.get('structure_clarity', {}).get('score', 'N/A')}")
+            print(f"Completeness Score: {feedback_data.get('completeness', {}).get('score', 'N/A')}")
+            print(f"Communication Score: {feedback_data.get('communication', {}).get('score', 'N/A')}")
+            print(f"Overall Score: {feedback_data.get('overall_score', 'N/A')}")
+            print(f"Overall Assessment: {feedback_data.get('overall_assessment', 'N/A')[:100]}...")
+            print(f"Strengths Count: {len(feedback_data.get('strengths', []))}")
+            print(f"Improvements Count: {len(feedback_data.get('improvement_priorities', []))}")
+            
+            # Validate that scores are different
+            scores = [
+                feedback_data.get('technical_accuracy', {}).get('score', 0),
+                feedback_data.get('structure_clarity', {}).get('score', 0),
+                feedback_data.get('completeness', {}).get('score', 0),
+                feedback_data.get('communication', {}).get('score', 0)
+            ]
+            print(f"SCORE VALIDATION: {scores}")
+            print(f"All scores same? {len(set(scores)) == 1}")
             
             # Ensure scores are within 0-5 range
             for dimension in ['technical_accuracy', 'structure_clarity', 'completeness', 'communication']:
@@ -351,8 +377,8 @@ IMPORTANT: All individual scores must be integers 0-5. The overall_score should 
             
             return self._build_feedback_from_ai_response(attempt.id, feedback_data)
         except (json.JSONDecodeError, KeyError) as e:
-            print(f"❌ AI RESPONSE PARSING ERROR: {e}")
-            print(f"📝 Raw AI response that failed to parse:")
+            print(f"AI RESPONSE PARSING ERROR: {e}")
+            print(f"Raw AI response that failed to parse:")
             print(f"{'='*50}")
             print(ai_response)
             print(f"{'='*50}")

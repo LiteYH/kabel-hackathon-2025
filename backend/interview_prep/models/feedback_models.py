@@ -33,7 +33,7 @@ class AnswerAttempt(BaseModel):
 class FeedbackPoint(BaseModel):
     """Individual feedback point with score and explanation"""
     category: FeedbackType
-    score: int = Field(..., ge=0, le=10, description="Score from 0-10")
+    score: float = Field(..., ge=0, le=5, description="Score from 0-5")
     score_level: ScoreLevel
     feedback_text: str = Field(..., description="Detailed feedback explanation")
     suggestions: List[str] = Field(default_factory=list, description="Specific improvement suggestions")
@@ -41,7 +41,7 @@ class FeedbackPoint(BaseModel):
 class AIFeedback(BaseModel):
     """Comprehensive AI feedback for an answer attempt"""
     attempt_id: str
-    overall_score: int = Field(..., ge=0, le=10, description="Overall score from 0-10")
+    overall_score: float = Field(..., ge=0, le=5, description="Overall score from 0-5")
     overall_level: ScoreLevel
     
     # Detailed scoring breakdown
@@ -142,9 +142,9 @@ class SessionHistory(BaseModel):
     
     # Performance metrics
     attempts_count: int
-    best_score: int = Field(..., ge=0, le=10)
-    final_score: int = Field(..., ge=0, le=10)
-    improvement: int = Field(description="Score improvement from first to last attempt")
+    best_score: float = Field(..., ge=0, le=5, description="Best score achieved (0-5 scale)")
+    final_score: float = Field(..., ge=0, le=5, description="Final score achieved (0-5 scale)")
+    improvement: float = Field(description="Score improvement from first to last attempt")
     
     # Session outcomes
     status: str = Field(default="completed", description="completed, in_progress, abandoned")
