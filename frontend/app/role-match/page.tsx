@@ -73,7 +73,7 @@ export default function RoleMatchPage() {
             <div className="space-y-3">
               <div>
                 <p className="text-sm font-medium mb-2">Name</p>
-                <p className="text-2xl font-bold">Alex</p>
+                <p className="text-2xl font-bold">Jane Doe</p>
               </div>
               <div>
                 <p className="text-sm font-medium mb-2">Skills</p>

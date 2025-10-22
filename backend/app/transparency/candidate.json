@@ -1,4 +1,5 @@
 {
-  "name": "Alex",
+  "name": "Jane Doe",
+  "university": "Universiti Malaya",
   "skills": ["python", "sql"]
 }
